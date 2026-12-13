@@ -1,0 +1,413 @@
+/*
+This stylesheet sets the storefront home layout for banners, categories, and featured items.
+AI contribution: 51%; Personal effort: 49%.
+AI helped me balance the homepage sections across desktop and mobile widths.
+I learned to give each storefront section a clear visual role.
+*/
+
+/* ══════════════════════════════════════════════════
+   HOME.CSS — Professional E-Commerce
+══════════════════════════════════════════════════ */
+
+
+
+/* ── Design Tokens ── */
+:root {
+  --navy:    #053262;
+  --purple:  #710056;
+  --orange:  #ef8121;
+  --bg:      #fafafa;
+  --red:     #b42318;
+  --green:   #226b20;
+
+  /* Legacy tokens kept for compatibility */
+  --color-text:    #032244;
+  --color-muted:   #6b7280;
+  --color-border:  #eef3f8;
+  --color-accent:  #226b20;
+  --color-primary: #ef8121;
+  --color-card:    #fafafa;
+  --shadow-soft:   0 6px 18px rgba(0, 0, 0, 0.08);
+
+  --gold:        #ef8121;
+  --gold-dim:    rgba(239, 129, 33, 0.14);
+  --gold-border: rgba(239, 129, 33, 0.32);
+  --ink:    #032244;
+  --ink-2:  #032244;
+  --ink-3:  #032244;
+  --ash:    #d5e0ec;
+  --snow:   #F5F7FC;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --t: 0.32s;
+}
+
+/* ── Base ── */
+.home {
+  color: var(--color-text);
+  padding-bottom: 40px;
+  font-family: inherit;
+  background: #f7ecf4;
+}
+
+/* ── Container ── */
+.container {
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION DIVIDER
+══════════════════════════════════════════════════ */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--gold-border);
+}
+
+.divider-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* ══════════════════════════════════════════════════
+   FEATURED APARTMENTS STRIP
+══════════════════════════════════════════════════ */
+.featured-apartments {
+  background: var(--green);
+  padding: 52px 32px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Add subtle pattern overlay */
+.featured-apartments::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    rgba(255,255,255,0.1),
+    rgba(255,255,255,0.05);
+  pointer-events: none;
+}
+
+.apt-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.apt-card {
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: transform var(--t) var(--ease), box-shadow var(--t) ease, border-color var(--t) ease;
+  display: block;
+  backdrop-filter: blur(10px);
+}
+
+.apt-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 44px rgba(0,0,0,0.25);
+  border-color: rgba(255,255,255,0.4);
+  background: rgba(255, 255, 255, 1);
+}
+
+.apt-img-wrap { position: relative; overflow: hidden; }
+
+.apt-img {
+  width: 100%;
+  height: 136px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.apt-card:hover .apt-img { transform: scale(1.06); }
+
+.apt-badge {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  background: var(--gold);
+  color: #0a0a0a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 3px 9px;
+  border-radius: 100px;
+}
+
+.apt-info { padding: 11px 13px 13px; }
+
+.apt-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--snow);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.apt-price { font-size: 12px; color: var(--gold); font-weight: 500; }
+
+/* ══════════════════════════════════════════════════
+   CATALOG
+══════════════════════════════════════════════════ */
+.products-section {
+  background: #fafafa;
+  width: 100%;
+  padding: 40px 16px;
+  margin-top: 0;
+  box-sizing: border-box;
+}
+
+.products-section .container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.catalog { margin-top: 0; }
+
+.catalog-header {
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(113, 0, 86, 0.15);
+  margin-bottom: 28px;
+}
+
+.catalog-header h2 {
+  font-size: 26px;
+  margin: 0;
+  color: var(--navy);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.clear-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--purple);
+  background: transparent;
+  border: 1px solid rgba(113, 0, 86, 0.3);
+  border-radius: 100px;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: background var(--t) ease, color var(--t) ease;
+  letter-spacing: 0.07em;
+  font-family: inherit;
+}
+
+.clear-filter:hover {
+  background: var(--purple);
+  color: #fff;
+}
+
+/* ══════════════════════════════════════════════════
+   STORE GRID — key fix: min card width 220px
+   so images are never squished into thumbnails
+══════════════════════════════════════════════════ */
+.store-grid {
+  display: grid;
+  /* Never go below 220px per card — keeps images full & readable */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 4px 2px 8px;
+}
+
+/* ── Loading / Empty ── */
+.loading,
+.no-products {
+  padding: 24px;
+  color: var(--color-muted);
+  text-align: center;
+  font-size: 15px;
+}
+
+/* ══════════════════════════════════════════════════
+   KEYFRAMES
+══════════════════════════════════════════════════ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+@media (max-width: 1400px) {
+  .store-grid { 
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+    gap: 20px; 
+  }
+}
+
+@media (max-width: 1100px) {
+  .store-grid { 
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+    gap: 18px; 
+  }
+  
+  .hero-section {
+    padding: 60px 20px;
+  }
+  
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .featured-apartments { 
+    padding: 40px 16px; 
+  }
+  
+  .apt-strip { 
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); 
+    gap: 12px;
+  }
+  
+  .store-grid { 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 14px; 
+    padding: 0 8px;
+  }
+  
+  .hero-section {
+    padding: 40px 16px;
+    text-align: center;
+  }
+  
+  .hero-content h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  
+  .hero-content p {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    max-width: 280px;
+    padding: 14px 24px;
+    font-size: 16px;
+  }
+  
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .deals-carousel {
+    padding: 0 8px;
+  }
+  
+  .category-showcase {
+    padding: 40px 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .store-grid { 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 12px; 
+    padding: 0 4px; 
+  }
+  
+  .hero-section {
+    padding: 30px 12px;
+  }
+  
+  .hero-content h1 {
+    font-size: 1.75rem;
+  }
+  
+  .hero-content p {
+    font-size: 14px;
+  }
+  
+  .section-header {
+    padding: 0 12px;
+  }
+  
+  .section-header h2 {
+    font-size: 1.25rem;
+  }
+  
+  .featured-apartments,
+  .category-showcase {
+    padding: 30px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .store-grid { 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 10px; 
+  }
+  
+  .hero-content h1 {
+    font-size: 1.375rem;
+  }
+  
+  .product-card {
+    max-width: none;
+  }
+  
+  .hero-section {
+    padding: 24px 8px;
+  }
+  
+  .btn-primary,
+  .btn-secondary {
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+}

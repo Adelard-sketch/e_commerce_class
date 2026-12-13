@@ -1,0 +1,559 @@
+/*
+This stylesheet lays out rental photos, listing details, and contact actions.
+AI contribution: 48%; Personal effort: 52%.
+AI helped me balance property information with the viewing actions.
+I learned to keep the key rental facts visible on narrow screens.
+*/
+
+.apartment-detail {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.apartment-header {
+  margin-bottom: 20px;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-button:hover {
+  color: #333;
+}
+
+.apartment-gallery {
+  margin-bottom: 30px;
+  background: #f4f7fa;
+  border: 1px solid #e5ebf2;
+  border-radius: 18px;
+  padding: 12px;
+}
+
+.main-image {
+  position: relative;
+  width: 100%;
+  height: clamp(360px, 38vw, 520px);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: #dde5ed;
+}
+
+.gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(3, 34, 68, 0.78);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+.gallery-nav:hover {
+  background: #053262;
+}
+
+.gallery-nav.prev {
+  left: 18px;
+}
+
+.gallery-nav.next {
+  right: 18px;
+}
+
+.image-thumbnails {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px;
+}
+
+.thumbnail {
+  width: 112px;
+  height: 78px;
+  object-fit: cover;
+  object-position: center;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+
+.thumbnail:hover,
+.thumbnail.active {
+  opacity: 1;
+  border-color: #053262;
+  transform: translateY(-2px);
+}
+
+.apartment-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+}
+
+.apartment-main {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.apartment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.apartment-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.apartment-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  font-size: 16px;
+}
+
+.apartment-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price-amount {
+  font-size: 28px;
+  font-weight: 700;
+  color: #b42318;
+}
+
+.price-period {
+  font-size: 16px;
+  color: #666;
+}
+
+.availability-badge {
+  display: inline-block;
+  background: #e8f7ef;
+  color: #226b20;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  width: fit-content;
+}
+
+.apartment-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.spec-item {
+  text-align: center;
+}
+
+.spec-value {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+}
+
+.spec-label {
+  display: block;
+  font-size: 14px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.apartment-description h3,
+.apartment-amenities h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 15px 0;
+}
+
+.apartment-description p {
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.amenity-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.amenity-check {
+  color: #226b20;
+  font-weight: bold;
+}
+
+.apartment-sidebar {
+  position: sticky;
+  top: 20px;
+  height: fit-content;
+}
+
+.contact-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.contact-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 20px 0;
+}
+
+.landlord-info {
+  margin-bottom: 20px;
+}
+
+.landlord-info p {
+  margin: 8px 0;
+  color: #666;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.contact-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.apt-tour-toggle {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+}
+.apt-tour-toggle input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--brand-navy);
+}
+
+.contact-btn.primary {
+  background: #226b20;
+  color: white;
+}
+
+.contact-btn.primary:hover {
+  background: #226b20;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(34, 107, 32, 0.35);
+
+  box-shadow: 0 2px 8px rgba(3, 34, 68, 0.3);
+}
+
+.contact-btn.secondary {
+  background: #ef8121;
+  color: white;
+  border: none;
+}
+
+.contact-btn.secondary:hover {
+  background: #ef8121;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(239, 129, 33, 0.3);
+}
+
+.apartment-detail-loading,
+.apartment-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #b42318;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.back-btn {
+  background: #053262;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.back-btn:hover {
+  background: #053262;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(3, 34, 68, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .apartment-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .apartment-gallery {
+    padding: 8px;
+    border-radius: 14px;
+  }
+  
+  .apartment-title {
+    font-size: 24px;
+  }
+  
+  .price-amount {
+    font-size: 24px;
+  }
+  
+  .apartment-specs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .amenities-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .main-image {
+    height: clamp(240px, 62vw, 360px);
+  }
+
+  .gallery-nav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .gallery-nav.prev {
+    left: 10px;
+  }
+
+  .gallery-nav.next {
+    right: 10px;
+  }
+
+  .thumbnail {
+    width: 92px;
+    height: 68px;
+  }
+}
+
+/* ── Toast ── */
+.apt-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  animation: slideIn 0.3s ease;
+}
+.apt-toast--success { background: transparent; color: #226b20; border: 0; box-shadow: none; padding: 0; }
+.apt-toast--error   { background: #fdecea; color: #8f1c13; border: 1px solid #fdecea; }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Modal overlay ── */
+.apt-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.apt-modal {
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+}
+
+.apt-modal h2 {
+  margin: 0 0 4px 0;
+  font-size: 22px;
+  color: #222;
+}
+
+.apt-modal-sub {
+  color: #888;
+  font-size: 14px;
+  margin: 0 0 24px 0;
+}
+
+.apt-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #888;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.apt-modal-close:hover { background: #f0f0f0; color: #333; }
+
+/* ── Form ── */
+.apt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.apt-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.apt-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+}
+
+.apt-form input,
+.apt-form textarea {
+  padding: 10px 12px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #222;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+
+.apt-form input:focus,
+.apt-form textarea:focus {
+  outline: none;
+  border-color: #053262;
+}
+
+.apt-form textarea { resize: vertical; }
+
+.apt-form-submit {
+  background: #053262;
+  color: #fff;
+  border: none;
+  padding: 13px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 4px;
+  min-height: 44px;
+}
+.apt-form-submit:hover:not(:disabled) { 
+  background: #053262;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(3, 34, 68, 0.3);
+}
+.apt-form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+@media (max-width: 480px) {
+  .apt-form-row { grid-template-columns: 1fr; }
+  .apt-modal { padding: 24px 18px; }
+}

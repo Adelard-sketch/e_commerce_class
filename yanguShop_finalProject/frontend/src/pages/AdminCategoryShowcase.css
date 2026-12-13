@@ -1,0 +1,286 @@
+/*
+This stylesheet presents category showcase settings and their image previews.
+AI contribution: 29%; Personal effort: 71%.
+AI helped me tune the showcase editor for a clearer content flow.
+I learned to make the preview and its settings easy to compare.
+*/
+
+/* Import common styles from AdminBanners.css */
+@import './AdminBanners.css';
+
+/* Category Showcase specific styles */
+.admin-category-showcase {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.category-form-modal {
+  max-width: 900px;
+}
+
+/* Span Preview */
+.span-preview {
+  margin-top: 24px;
+}
+
+.span-preview label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 500;
+  color: #053262;
+}
+
+.preview-grid {
+  border: 2px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 16px;
+  background: #f9fafb;
+}
+
+.preview-grid.span-1 {
+  max-width: 200px;
+}
+
+.preview-grid.span-2 {
+  max-width: 400px;
+}
+
+.preview-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.preview-image {
+  height: 120px;
+  overflow: hidden;
+}
+
+.preview-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.preview-content {
+  padding: 12px;
+}
+
+.preview-kicker {
+  margin: 0 0 4px 0;
+  font-size: 10px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.preview-title {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #032244;
+}
+
+.preview-desc {
+  margin: 0;
+  font-size: 11px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+/* Categories Grid */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.category-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.category-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.category-card.span-2 {
+  grid-column: span 2;
+}
+
+.category-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.category-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.no-image {
+  width: 100%;
+  height: 100%;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  font-size: 16px;
+}
+
+.category-overlay {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.span-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #053262;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.category-content {
+  padding: 20px;
+}
+
+.category-kicker {
+  margin: 0 0 4px 0;
+  font-size: 12px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.category-content h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #032244;
+}
+
+.category-description {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.category-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.category-meta span {
+  background: #f3f4f6;
+  padding: 4px 8px;
+  border-radius: 6px;
+  width: fit-content;
+}
+
+.category-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.category-actions button {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* Empty State */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  border: 2px dashed #d1d5db;
+  border-radius: 12px;
+}
+
+.empty-icon {
+  margin-bottom: 16px;
+  color: #053262;
+}
+
+.empty-state h3 {
+  margin: 0 0 8px 0;
+  color: #053262;
+  font-size: 18px;
+}
+
+.empty-state p {
+  margin: 0 0 24px 0;
+  color: #6b7280;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-category-showcase {
+    padding: 16px;
+  }
+
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-card.span-2 {
+    grid-column: span 1;
+  }
+
+  .category-form-modal {
+    max-width: 95%;
+  }
+
+  .category-actions {
+    flex-direction: column;
+  }
+
+  .category-actions button {
+    width: 100%;
+  }
+
+  .preview-grid.span-1,
+  .preview-grid.span-2 {
+    max-width: 100%;
+  }
+}

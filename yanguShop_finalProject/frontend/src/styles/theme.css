@@ -1,0 +1,108 @@
+/*
+This stylesheet defines the colors, spacing, and design tokens used across the app.
+AI contribution: 40%; Personal effort: 60%.
+AI helped me review the shared tokens for consistent visual use.
+I learned to centralize repeated visual values so pages stay aligned.
+*/
+
+/* ==========================================================================
+   YanguShop design tokens
+   One palette, taken from the official logo. No gradients.
+   ========================================================================== */
+:root {
+  /* Brand (official) */
+  --brand-navy: #053262;
+  --brand-purple: #710056;
+  --brand-orange: #ef8121;
+  --brand-green: #00bf63;
+  --brand-green-dark: #226b20; /* logo leaf green: readable on white */
+
+  /* Tints / shades of the brand colours (hover states and soft backgrounds) */
+  --navy-50: #eef3f8;
+  --navy-100: #d5e0ec;
+  --navy-700: #032244;
+  --purple-50: #f7ecf4;
+  --purple-100: #ead0e2;
+  --purple-700: #52003e;
+  --orange-50: #fef4ea;
+  --orange-100: #fbdcc0;
+  --orange-700: #9a4f0f;
+  --green-50: #e8f7ef;
+  --green-100: #c3ecd5;
+
+  /* Neutrals */
+  --white: #ffffff;
+  --black: #000000;
+  --gray-25: #fbfcfd;
+  --gray-50: #f6f8fa;
+  --gray-100: #eef1f4;
+  --gray-200: #e2e6eb;
+  --gray-300: #cfd5dc;
+  --gray-400: #9aa3ad;
+  --gray-500: #6b7480;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-900: #111827;
+
+  /* Semantic */
+  --color-primary: var(--brand-navy);
+  --color-primary-hover: var(--navy-700);
+  --color-secondary: var(--brand-purple);
+  --color-accent: var(--brand-orange);
+  --color-success: var(--brand-green-dark);
+  --color-success-bg: var(--green-50);
+  --color-warning: var(--orange-700);
+  --color-warning-bg: var(--orange-50);
+  --color-danger: #b42318;   /* functional: errors and destructive actions only */
+  --color-danger-bg: #fdecea;
+  --color-info: var(--brand-navy);
+  --color-info-bg: var(--navy-50);
+
+  --bg: var(--gray-50);
+  --surface: var(--white);
+  --text: var(--gray-900);
+  --text-muted: var(--gray-500);
+  --border: var(--gray-200);
+  --focus-ring: 0 0 0 3px rgba(5, 50, 98, 0.25);
+
+  /* Legacy aliases used by older stylesheets */
+  --green: var(--brand-green);
+  --orange: var(--brand-orange);
+  --purple: var(--brand-purple);
+  --blue: var(--brand-navy);
+  --muted: var(--text-muted);
+  --nav-bg: var(--white);
+  --topbar-bg: var(--brand-navy);
+  --button-primary-bg: var(--brand-navy);
+  --button-primary-text: var(--white);
+  --accent: var(--brand-orange);
+  --color-text-primary: var(--text);
+  --color-text-secondary: var(--text-muted);
+  --color-text-success: var(--color-success);
+
+  /* Typography */
+  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  /* Shape & depth */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06);
+  --shadow: 0 2px 8px rgba(17, 24, 39, 0.08);
+  --shadow-lg: 0 12px 32px rgba(17, 24, 39, 0.16);
+
+  --sidebar-width: 256px;
+  --sidebar-collapsed: 72px;
+  --topbar-height: 60px;
+}
+
+/* Utility helpers kept for older markup */
+.bg-accent { background: var(--accent); }
+.text-accent { color: var(--accent); }

@@ -1,0 +1,509 @@
+/*
+This stylesheet arranges product images, prices, stock details, and purchase controls.
+AI contribution: 53%; Personal effort: 47%.
+AI helped me review the product detail layout at narrow widths.
+I learned to keep price and purchase information close together.
+*/
+
+/* ═══════════════════════════════════════════════
+   Yangu – Product Page  (matches approved card design)
+   Palette:
+     --navy   #032244   (Add to Cart button)
+     --gold   #ef8121   (Quick View button)
+     --purple #710056   (card border accent)
+     --red    #b42318   (discount badge)
+   ═══════════════════════════════════════════════ */
+
+
+
+   /* ── Reset / base ── */
+   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+   
+   /* ── Page wrapper ── */
+   .product-page {
+     font-family: inherit;
+     background: #f7ecf4;
+     min-height: 100vh;
+     padding: 32px 20px 60px;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 28px;
+   }
+   
+   .product-state {
+     font-family: inherit;
+     padding: 40px;
+     text-align: center;
+     color: #555;
+   }
+   
+   /* ══════════════════════════════════════
+      CARD  (the approved "✓" design)
+   ══════════════════════════════════════ */
+   .product-card {
+     width: 100%;
+     max-width: 340px;
+     border-radius: 20px;
+     /* purple/violet border matching the reference */
+     border: 3px solid #710056;
+     overflow: hidden;
+     background: #fff;
+     box-shadow: 0 8px 32px rgba(113, 0, 86, 0.18);
+   }
+   
+   /* Hero image – fills the card top, no padding */
+   .product-card__image-wrap {
+     width: 100%;
+     height: 220px;
+     overflow: hidden;
+     background: #f7ecf4;
+   }
+   
+   .product-card__hero-img {
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+     display: block;
+     transition: transform 0.4s ease;
+   }
+   
+   .product-card:hover .product-card__hero-img {
+     transform: scale(1.04);
+   }
+   
+   .product-card__no-image {
+     width: 100%;
+     height: 100%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     color: #aaa;
+     font-size: 14px;
+     background: #f7ecf4;
+   }
+   
+   /* Card body */
+   .product-card__body {
+     padding: 16px 18px 20px;
+     display: flex;
+     flex-direction: column;
+     gap: 10px;
+   }
+   
+   /* Product name – bold italic, matches reference typography */
+   .product-card__name {
+     font-family: inherit;
+     font-style: italic;
+     font-weight: 700;
+     font-size: 22px;
+     color: #032244;
+     line-height: 1.25;
+   }
+   
+   /* Pricing row */
+   .product-card__pricing {
+     display: flex;
+     align-items: center;
+     gap: 8px;
+     flex-wrap: wrap;
+   }
+   
+   .product-card__price {
+     font-size: 18px;
+     font-weight: 700;
+     color: #032244;
+   }
+   
+   .product-card__original {
+     font-size: 14px;
+     color: #999;
+     text-decoration: line-through;
+   }
+   
+   .product-card__badge {
+     background: #b42318;
+     color: #fff;
+     font-size: 12px;
+     font-weight: 700;
+     padding: 2px 7px;
+     border-radius: 4px;
+     letter-spacing: 0.3px;
+   }
+   
+   /* Rating */
+   .product-card__rating {
+     display: flex;
+     align-items: center;
+     gap: 4px;
+     font-size: 13px;
+     color: #555;
+   }
+   
+   .product-card__star {
+     color: #ef8121;
+     font-size: 15px;
+     line-height: 1;
+   }
+   
+   .product-card__rating-value {
+     font-weight: 600;
+     color: #032244;
+   }
+   
+   .product-card__rating-count {
+     color: #888;
+   }
+   
+   /* Quantity control */
+   .product-card__qty-row {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+   }
+   
+   .product-card__qty-label {
+     font-size: 13px;
+     font-weight: 500;
+     color: #555;
+   }
+   
+   .product-card__qty-control {
+     display: flex;
+     align-items: center;
+     gap: 0;
+     border: 1.5px solid #ddd;
+     border-radius: 8px;
+     overflow: hidden;
+   }
+   
+   .qty-btn {
+     width: 30px;
+     height: 30px;
+     border: none;
+     background: #f7ecf4;
+     color: #032244;
+     font-size: 16px;
+     font-weight: 700;
+     cursor: pointer;
+     transition: background 0.15s;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+   }
+   
+   .qty-btn:hover { background: #f7ecf4; }
+   
+   .qty-value {
+     min-width: 32px;
+     text-align: center;
+     font-size: 14px;
+     font-weight: 600;
+     color: #032244;
+   }
+   
+   /* CTA buttons – matching reference exactly */
+   .product-card__actions {
+     display: flex;
+     flex-wrap: wrap; /* French and Swahili labels are longer than English */
+     gap: 10px;
+     margin-top: 2px;
+   }
+   .product-card__actions > button { min-width: 0; flex: 1 1 140px; }
+   
+   /* Add to Cart – dark navy pill */
+   .btn-add-cart {
+     flex: 1;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     gap: 7px;
+     background: #032244;
+     color: #fff;
+     border: none;
+     border-radius: 50px;
+     padding: 11px 14px;
+     font-family: inherit;
+     font-size: 14px;
+     font-weight: 600;
+     cursor: pointer;
+     transition: background 0.2s, transform 0.15s;
+     white-space: nowrap;
+     min-height: 44px;
+     touch-action: manipulation;
+   }
+   
+   .btn-add-cart:hover {
+     background: #053262;
+     transform: translateY(-1px);
+   }
+   
+   .btn-add-cart:active { transform: translateY(0); }
+   
+   /* Quick View – gold pill */
+   .btn-quick-view {
+     flex: 1;
+     background: #ef8121;
+     color: #fff;
+     border: none;
+     border-radius: 50px;
+     padding: 11px 14px;
+     font-family: inherit;
+     font-size: 14px;
+     font-weight: 600;
+     cursor: pointer;
+     transition: background 0.2s, transform 0.15s;
+     white-space: nowrap;
+     min-height: 44px;
+     touch-action: manipulation;
+   }
+   
+   .btn-quick-view:hover {
+     background: #ef8121;
+     transform: translateY(-1px);
+   }
+   
+   .btn-quick-view:active { transform: translateY(0); }
+
+   /* Mobile touch-friendly improvements */
+   @media (max-width: 768px) {
+     .product-page {
+       padding: 20px 12px 40px;
+       gap: 16px;
+     }
+
+     .product-card {
+       max-width: 100%;
+     }
+
+     .product-card__body {
+       padding: 14px 16px 18px;
+     }
+
+     .product-card__name {
+       font-size: 18px;
+     }
+
+     .product-card__qty-control {
+       height: 36px;
+     }
+
+     .qty-btn {
+       width: 36px;
+       height: 36px;
+       font-size: 18px;
+     }
+
+     .btn-add-cart,
+     .btn-quick-view {
+       padding: 13px 16px;
+       min-height: 48px;
+       font-size: 15px;
+     }
+
+     .product-detail {
+       max-width: 100%;
+     }
+
+     .product-detail__thumbs {
+       gap: 8px;
+     }
+
+     .thumb-btn {
+       width: 56px;
+       height: 56px;
+     }
+   }
+
+   @media (max-width: 480px) {
+     .product-page {
+       padding: 16px 8px 36px;
+     }
+
+     .product-card {
+       max-width: 100%;
+     }
+
+     .product-card__image-wrap {
+       height: 200px;
+     }
+
+     .product-card__name {
+       font-size: 16px;
+     }
+
+     .product-card__price {
+       font-size: 16px;
+     }
+
+     .btn-add-cart,
+     .btn-quick-view {
+       padding: 14px;
+       min-height: 52px;
+     }
+
+     .product-detail__thumbs {
+       gap: 6px;
+     }
+
+     .thumb-btn {
+       width: 48px;
+       height: 48px;
+     }
+   }
+   
+   /* ══════════════════════════════════════
+      DETAIL SECTION (below card)
+   ══════════════════════════════════════ */
+   .product-detail {
+     width: 100%;
+     max-width: 680px;
+     display: flex;
+     flex-direction: column;
+     gap: 20px;
+   }
+   
+   /* Thumbnail strip */
+   .product-detail__thumbs {
+     display: flex;
+     gap: 10px;
+     flex-wrap: wrap;
+   }
+   
+   .thumb-btn {
+     width: 64px;
+     height: 64px;
+     border-radius: 10px;
+     overflow: hidden;
+     border: 2px solid #ddd;
+     cursor: pointer;
+     padding: 0;
+     background: none;
+     transition: border-color 0.2s;
+   }
+   
+   .thumb-btn img {
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+     display: block;
+   }
+   
+   .thumb-btn--active {
+     border-color: #710056;
+     box-shadow: 0 0 0 2px rgba(113, 0, 86, 0.2);
+   }
+   
+   /* Shop link */
+   .product-detail__shop {
+     display: flex;
+     align-items: center;
+     gap: 8px;
+   }
+   
+   .detail-label {
+     font-size: 12px;
+     font-weight: 600;
+     text-transform: uppercase;
+     letter-spacing: 0.8px;
+     color: #888;
+   }
+   
+   .detail-shop-link {
+     color: #710056;
+     font-weight: 600;
+     text-decoration: none;
+     font-size: 14px;
+   }
+   
+   .detail-shop-link:hover { text-decoration: underline; }
+   
+   /* Short description */
+   .product-detail__short-desc {
+     font-size: 15px;
+     color: #666;
+     line-height: 1.6;
+   }
+   
+   /* Sections */
+   .product-detail__section {
+     background: #fff;
+     border-radius: 14px;
+     padding: 20px 22px;
+     border: 1.5px solid #f7ecf4;
+   }
+   
+   .product-detail__heading {
+     font-family: inherit;
+     font-size: 18px;
+     font-weight: 700;
+     color: #032244;
+     margin-bottom: 12px;
+   }
+   
+   .product-detail__desc {
+     font-size: 15px;
+     color: #444;
+     line-height: 1.7;
+     white-space: pre-wrap;
+   }
+   
+   /* Reviews */
+   .product-detail__reviews {
+     list-style: none;
+     display: flex;
+     flex-direction: column;
+     gap: 14px;
+   }
+   
+   .review-item {
+     border-bottom: 1px solid #f7ecf4;
+     padding-bottom: 14px;
+   }
+   
+   .review-item:last-child { border-bottom: none; padding-bottom: 0; }
+   
+   .review-item__header {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     margin-bottom: 4px;
+   }
+   
+   .review-item__user {
+     font-size: 14px;
+     font-weight: 600;
+     color: #032244;
+   }
+   
+   .review-item__stars {
+     font-size: 13px;
+     color: #ef8121;
+     letter-spacing: 1px;
+   }
+   
+   .review-item__comment {
+     font-size: 14px;
+     color: #555;
+     line-height: 1.55;
+   }
+   
+   /* ── Responsive ── */
+   @media (min-width: 700px) {
+     .product-page {
+       flex-direction: row;
+       align-items: flex-start;
+       justify-content: center;
+       padding: 48px 32px 80px;
+     }
+   
+     .product-card {
+       position: sticky;
+       top: 32px;
+       flex-shrink: 0;
+     }
+   
+     .product-detail {
+       max-width: 480px;
+     }
+   }

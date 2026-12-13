@@ -1,0 +1,58 @@
+<?php
+
+return [
+    'accepted' => 'Le champ :attribute doit être accepté.',
+    'after_or_equal' => 'Le champ :attribute doit être une date postérieure ou égale au :date.',
+    'array' => 'Le champ :attribute doit être une liste.',
+    'between' => [
+        'numeric' => 'La valeur de :attribute doit être comprise entre :min et :max.',
+        'string' => 'Le texte :attribute doit contenir entre :min et :max caractères.',
+        'array' => 'Le champ :attribute doit contenir entre :min et :max éléments.',
+        'file' => 'Le fichier :attribute doit peser entre :min et :max kilo-octets.',
+    ],
+    'boolean' => 'Le champ :attribute doit être vrai ou faux.',
+    'confirmed' => 'La confirmation du champ :attribute ne correspond pas.',
+    'date' => 'Le champ :attribute n’est pas une date valide.',
+    'email' => 'Le champ :attribute doit être une adresse e-mail valide.',
+    'exists' => 'La valeur sélectionnée pour :attribute est invalide.',
+    'gt' => ['numeric' => 'La valeur de :attribute doit être supérieure à :value.'],
+    'image' => 'Le champ :attribute doit être une image.',
+    'in' => 'La valeur sélectionnée pour :attribute est invalide.',
+    'integer' => 'Le champ :attribute doit être un nombre entier.',
+    'max' => [
+        'numeric' => 'La valeur de :attribute ne peut pas dépasser :max.',
+        'string' => 'Le texte :attribute ne peut pas dépasser :max caractères.',
+        'array' => 'Le champ :attribute ne peut pas contenir plus de :max éléments.',
+        'file' => 'Le fichier :attribute ne peut pas dépasser :max kilo-octets.',
+    ],
+    'mimes' => 'Le fichier :attribute doit être de type : :values.',
+    'min' => [
+        'numeric' => 'La valeur de :attribute doit être au moins :min.',
+        'string' => 'Le texte :attribute doit contenir au moins :min caractères.',
+        'array' => 'Le champ :attribute doit contenir au moins :min éléments.',
+        'file' => 'Le fichier :attribute doit peser au moins :min kilo-octets.',
+    ],
+    'numeric' => 'Le champ :attribute doit être un nombre.',
+    'regex' => 'Le format du champ :attribute est invalide.',
+    'required' => 'Le champ :attribute est obligatoire.',
+    'size' => [
+        'numeric' => 'La valeur de :attribute doit être :size.',
+        'string' => 'Le texte :attribute doit contenir :size caractères.',
+        'array' => 'Le champ :attribute doit contenir :size éléments.',
+    ],
+    'string' => 'Le champ :attribute doit être un texte.',
+    'unique' => 'La valeur du champ :attribute est déjà utilisée.',
+    'url' => 'Le champ :attribute doit être une URL valide.',
+
+    'attributes' => [
+        'name' => 'nom', 'email' => 'adresse e-mail', 'password' => 'mot de passe', 'phone' => 'téléphone',
+        'title' => 'titre', 'description' => 'description', 'price' => 'prix', 'currency' => 'devise',
+        'category' => 'catégorie', 'stock' => 'stock', 'stockCount' => 'stock', 'image' => 'image',
+        'location' => 'adresse', 'locationId' => 'ville', 'neighborhood' => 'quartier', 'bedrooms' => 'chambres',
+        'bathrooms' => 'salles de bain', 'size' => 'surface', 'message' => 'message', 'body' => 'message',
+        'subject' => 'objet', 'rate' => 'taux', 'code' => 'code', 'items' => 'articles',
+        'shippingAddress.name' => 'nom', 'shippingAddress.email' => 'adresse e-mail',
+        'shippingAddress.phone' => 'téléphone', 'shippingAddress.address' => 'adresse',
+        'originalPrice' => 'prix d’origine', 'sku' => 'référence (SKU)',
+    ],
+];

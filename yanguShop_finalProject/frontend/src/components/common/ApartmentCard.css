@@ -1,0 +1,335 @@
+/*
+This stylesheet formats apartment cards with rental details and viewing cues.
+AI contribution: 39%; Personal effort: 61%.
+AI helped me keep the property facts readable within a compact card.
+I learned to give the most useful listing details priority.
+*/
+
+/* ══════════════════════════════════════════════
+   APARTMENTCARD.CSS - Updated to match design
+══════════════════════════════════════════════ */
+
+.apt-card {
+  background: #fff;
+  border: 1px solid #e8edf3;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 8px 28px rgba(3, 34, 68, 0.09);
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.apt-card:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+/* ── Image ───────────────────────────────────── */
+
+.apt-img-wrap {
+  position: relative;
+  height: 248px;
+  background: #edf2f7;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.apt-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.apt-card:hover .apt-img {
+  transform: scale(1.05);
+}
+
+.apt-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 35%, rgba(0, 0, 0, 0.72) 100%);
+  pointer-events: none;
+}
+
+/* ── Overlay pills ───────────────────────────── */
+
+.apt-pill {
+  position: absolute;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.apt-avail {
+  top: 16px;
+  left: 16px;
+}
+
+.avail-now {
+  background: rgba(34, 107, 32, 0.9);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.avail-soon {
+  background: rgba(239, 129, 33, 0.9);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.apt-photos {
+  top: 16px;
+  right: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ── Price + size at bottom of image ─────────── */
+
+.apt-overlay-bottom {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.apt-price {
+  display: flex;
+  flex-direction: column;
+}
+
+.apt-price-amt {
+  font-size: 32px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.apt-price-mo {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+.apt-size-pill {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ── Body ────────────────────────────────────── */
+
+.apt-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+/* ── Title + location ────────────────────────── */
+
+.apt-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #032244;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.apt-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.apt-location svg {
+  flex-shrink: 0;
+}
+
+/* ── Specs ───────────────────────────────────── */
+
+.apt-specs {
+  display: flex;
+  gap: 16px;
+  margin: 4px 0;
+}
+
+.apt-spec {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.apt-spec svg {
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+/* ── Description ─────────────────────────────── */
+
+.apt-desc {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Tags ────────────────────────────────────── */
+
+.apt-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.apt-tag {
+  background: #f3f4f6;
+  color: #053262;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.apt-tag-more {
+  background: #e5e7eb;
+  color: #6b7280;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ── Divider ─────────────────────────────────── */
+
+.apt-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 12px 0 16px 0;
+}
+
+/* ── Actions ─────────────────────────────────── */
+
+.apt-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.apt-btn-primary,
+.apt-btn-secondary {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  white-space: nowrap;
+  min-height: 32px;
+  font-family: inherit;
+}
+
+.apt-btn-primary {
+  background: #226b20;
+  color: #fff;
+}
+
+.apt-btn-primary:hover { 
+  background: #226b20;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(34, 107, 32, 0.35);
+}
+
+.apt-btn-primary:active {
+  transform: translateY(0);
+}
+
+.apt-btn-secondary {
+  background: #ef8121;
+  color: #fff;
+}
+
+.apt-btn-secondary:hover { 
+  background: #ef8121;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(239, 129, 33, 0.3);
+}
+
+.apt-btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* ── Responsive ──────────────────────────────── */
+
+@media (max-width: 480px) {
+  .apt-card {
+    max-width: 100%;
+    border-radius: 14px;
+  }
+  
+  .apt-img-wrap { 
+    height: 220px;
+  }
+  
+  .apt-price-amt { 
+    font-size: 28px; 
+  }
+  
+  .apt-body { 
+    padding: 16px; 
+    gap: 10px; 
+  }
+  
+  .apt-title { 
+    font-size: 16px; 
+  }
+  
+  .apt-actions { 
+    flex-direction: column; 
+    gap: 8px;
+  }
+}

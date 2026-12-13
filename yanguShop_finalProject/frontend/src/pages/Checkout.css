@@ -1,0 +1,675 @@
+/*
+This stylesheet guides the checkout form, delivery details, and payment choices.
+AI contribution: 60%; Personal effort: 40%.
+AI helped me check the visual order of delivery and payment fields.
+I learned to make the next checkout step clear at each point.
+*/
+
+/* ══════════════════════════════════════════════
+   CHECKOUT.CSS — YanguShop
+══════════════════════════════════════════════ */
+
+:root {
+  --brand-blue:   #053262;
+  --brand-purple: #710056;
+  --brand-green:  #00bf63;
+  --brand-orange: #ef8121;
+  --brand-red:    #b42318;
+  --surface:      #f5f5f7;
+  --border:       #e8e8e8;
+  --text:         #1a1a1a;
+  --muted:        #888;
+  --radius:       12px;
+  --transition:   all 0.15s ease;
+}
+
+/* ── Page shell ──────────────────────────────── */
+
+.checkout-page {
+  min-height: 100vh;
+  background: var(--surface);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  padding-bottom: 3rem;
+}
+
+/* ── Header ──────────────────────────────────── */
+
+.checkout-hdr {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 2rem;
+}
+
+.checkout-hdr-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.breadcrumb a {
+  color: var(--brand-blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.breadcrumb a:hover { color: var(--brand-purple); }
+
+.bc-sep { color: #ccc; }
+
+.bc-current {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.checkout-hdr h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--brand-blue);
+  margin: 0;
+}
+
+.checkout-hdr p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* ── Body layout ─────────────────────────────── */
+
+.checkout-body {
+  max-width: 1040px;
+  margin: 1.5rem auto 0;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.checkout-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.checkout-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: 1rem;
+}
+
+/* ── Card ────────────────────────────────────── */
+
+.co-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.section-gap { /* kept for backwards compat, handled by gap now */ }
+
+/* ── Section title ───────────────────────────── */
+
+.section-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: #053262 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  margin-bottom: 1rem !important;
+  padding: 10px 0 8px 0 !important;
+  border-bottom: 2px solid #053262 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  background: rgba(3, 34, 68, 0.05) !important;
+  text-shadow: none !important;
+  -webkit-text-fill-color: #053262 !important;
+}
+
+/* Additional specificity to ensure visibility */
+.co-card .section-title {
+  color: #053262 !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Even more specific targeting */
+div.co-card div.section-title {
+  color: #053262 !important;
+  font-weight: 800 !important;
+  font-size: 18px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Target any child elements that might have white text */
+.section-title * {
+  color: #053262 !important;
+  background: transparent !important;
+  text-shadow: none !important;
+  -webkit-text-fill-color: #053262 !important;
+}
+
+.section-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-orange);
+  flex-shrink: 0;
+}
+
+/* ── Form ────────────────────────────────────── */
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.form-field:last-child { margin-bottom: 0; }
+
+.form-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #444;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--brand-blue);
+}
+
+/* ── Payment options ─────────────────────────── */
+
+.pay-opts {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.pay-opt {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.pay-opt input { display: none; }
+
+.pay-opt.active {
+  border-color: var(--brand-blue);
+  background: rgba(3, 34, 68, 0.03);
+}
+
+.pay-opt:hover:not(.active) {
+  border-color: #bbb;
+}
+
+.pay-opt.unavailable {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.pay-opt.unavailable:hover {
+  border-color: var(--border);
+}
+
+.pay-ico {
+  width: 36px;
+  height: 36px;
+  background: #f5f5f7;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pay-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pay-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+/* ── Error ───────────────────────────────────── */
+
+.error-box {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  background: rgba(180, 35, 24, 0.07);
+  border: 1px solid rgba(180, 35, 24, 0.2);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--brand-red);
+  margin-bottom: 10px;
+}
+
+/* ── Submit button ───────────────────────────── */
+
+.btn-submit {
+  width: 100%;
+  padding: 13px;
+  background: var(--brand-blue);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.15s;
+}
+
+.btn-submit:hover:not(:disabled) { opacity: 0.9; }
+.btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.terms-text {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 10px;
+}
+
+.terms-text a {
+  color: var(--brand-blue);
+  text-decoration: none;
+}
+
+.terms-text a:hover { text-decoration: underline; }
+
+/* ── Spinner ─────────────────────────────────── */
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Order summary ───────────────────────────── */
+
+.sum-items {
+  display: flex;
+  flex-direction: column;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.sum-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.sum-item:last-child { border-bottom: none; }
+
+.si-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.si-qty {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.si-price {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand-blue);
+  white-space: nowrap;
+  margin-left: 8px;
+}
+
+.sum-divider {
+  height: 1px;
+  background: #f0f0f0;
+  margin: 8px 0;
+}
+
+.sum-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.s-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #666;
+  padding: 5px 0;
+}
+
+.s-row span:last-child {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.val-free {
+  color: var(--brand-green) !important;
+  font-weight: 700 !important;
+}
+
+.s-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 2px solid var(--border);
+  margin-top: 6px;
+}
+
+.s-total-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.s-total-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--brand-green);
+}
+
+.ship-notice {
+  margin-top: 10px;
+  padding: 7px 10px;
+  background: rgba(239, 129, 33, 0.08);
+  border: 1px solid rgba(239, 129, 33, 0.2);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--brand-orange);
+}
+
+/* ── Trust row ───────────────────────────────── */
+
+.trust-row {
+  display: flex;
+  gap: 8px;
+}
+
+.trust-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.trust-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trust-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: #555;
+  text-align: center;
+}
+
+/* ── Auth / empty guard ──────────────────────── */
+
+.auth-guard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 80px);
+  padding: 2rem;
+}
+
+.auth-guard-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+}
+
+.auth-guard-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+}
+
+.auth-guard-card h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 0.5rem;
+}
+
+.auth-guard-card p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+}
+
+.btn-primary-full {
+  display: inline-block;
+  width: 100%;
+  padding: 12px;
+  background: var(--brand-blue);
+  color: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  transition: opacity 0.15s;
+}
+
+.btn-primary-full:hover { opacity: 0.9; }
+
+/* ── Responsive ──────────────────────────────── */
+
+@media (max-width: 860px) {
+  .checkout-body {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .checkout-right { 
+    position: static; 
+    order: -1; /* Show order summary first on mobile */
+  }
+  
+  .section-title {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .checkout-hdr { 
+    padding: 1rem; 
+  }
+  
+  .checkout-body { 
+    padding: 0 1rem; 
+    margin-top: 1rem;
+  }
+  
+  .checkout-hdr h1 { 
+    font-size: 20px; 
+  }
+  
+  .form-row-2 { 
+    grid-template-columns: 1fr; 
+    gap: 8px;
+  }
+  
+  .pay-opts { 
+    flex-direction: column; 
+    gap: 8px;
+  }
+  
+  .pay-opt {
+    padding: 12px;
+  }
+  
+  .section-title {
+    font-size: 14px !important;
+    padding: 8px 0 6px 0 !important;
+  }
+  
+  .co-card {
+    padding: 1rem;
+  }
+  
+  .btn-submit {
+    padding: 16px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .co-card { 
+    padding: 0.75rem; 
+    margin-bottom: 0.75rem;
+  }
+  
+  .trust-lbl { 
+    font-size: 10px; 
+  }
+  
+  .trust-row {
+    gap: 4px;
+  }
+  
+  .trust-item {
+    padding: 8px 4px;
+  }
+  
+  .section-title {
+    font-size: 12px !important;
+    gap: 6px !important;
+  }
+  
+  .section-dot {
+    width: 4px;
+    height: 4px;
+  }
+  
+  .form-field {
+    margin-bottom: 10px;
+  }
+  
+  .form-field input,
+  .form-field textarea {
+    padding: 12px;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+  
+  .sum-item {
+    padding: 6px 0;
+  }
+  
+  .si-name {
+    font-size: 12px;
+  }
+  
+  .si-price {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+/* DRC checkout: currency choice, explicit conversion, promo box */
+.co-note { margin: -4px 0 12px; font-size: 13px; color: var(--gray-700); background: var(--navy-50); padding: 8px 12px; border-radius: 8px; }
+.co-conversion { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--gray-50); font-size: 13.5px; color: var(--gray-700); }
+.co-conversion p { margin: 0 0 6px; }
+.co-warning { color: var(--color-danger); }
+.co-accept { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; font-weight: 600; color: var(--text); cursor: pointer; }
+.co-accept input { margin-top: 3px; }
+.co-small { margin: 10px 0 0; font-size: 12px; color: var(--text-muted); }
+.promo-section { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.promo-label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--text); }
+.promo-row { display: flex; gap: 8px; }
+.promo-row input { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; color: var(--text); background: #fff; min-width: 0; }
+.promo-row button { padding: 10px 16px; background: var(--brand-navy); color: #fff; border: 0; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; }
+.promo-row button:disabled { opacity: 0.6; cursor: default; }
+.promo-applied { background: transparent; padding: 0; border-radius: 0; }
+.promo-applied-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--brand-green-dark); }
+.promo-applied-head button { background: none; border: 0; color: var(--color-danger); cursor: pointer; font-size: 14px; }
+.promo-applied-sub { font-size: 12px; color: var(--brand-green-dark); margin-top: 6px; }
+.promo-error { color: var(--color-danger); font-size: 12px; margin-top: 8px; }
+.s-discount { color: var(--brand-green-dark); }
+.form-field select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; background: #fff; }

@@ -1,0 +1,233 @@
+/*
+This stylesheet formats deal records, discount details, and status controls.
+AI contribution: 34%; Personal effort: 66%.
+AI helped me review how deal information fits in the management view.
+I learned to group discount details with the action that changes them.
+*/
+
+/* Import common styles from AdminBanners.css */
+@import './AdminBanners.css';
+
+/* Deal-specific styles */
+.admin-deals {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.deal-form-modal {
+  max-width: 800px;
+}
+
+.discount-preview {
+  margin-top: 8px;
+}
+
+.discount-badge {
+  background: #b42318;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-help {
+  color: #6b7280;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* Deal Card Styles */
+.deals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 24px;
+}
+
+.deal-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.deal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.deal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.deal-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #032244;
+  flex: 1;
+  margin-right: 12px;
+}
+
+.deal-description {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.deal-product {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-info h4 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #032244;
+}
+
+.price-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.original-price {
+  font-size: 14px;
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+.deal-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #226b20;
+}
+
+.product-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deal-meta {
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.date-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.quantity-info {
+  font-weight: 500;
+  color: #053262;
+}
+
+.deal-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.deal-actions button {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* Empty State */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  border: 2px dashed #d1d5db;
+  border-radius: 12px;
+}
+
+.empty-icon {
+  margin-bottom: 16px;
+  color: #053262;
+}
+
+.empty-state h3 {
+  margin: 0 0 8px 0;
+  color: #053262;
+  font-size: 18px;
+}
+
+.empty-state p {
+  margin: 0 0 24px 0;
+  color: #6b7280;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-deals {
+    padding: 16px;
+  }
+
+  .deals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .deal-form-modal {
+    max-width: 95%;
+  }
+
+  .deal-product {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: center;
+  }
+
+  .product-image {
+    align-self: center;
+  }
+
+  .price-info {
+    justify-content: center;
+  }
+
+  .deal-actions {
+    flex-direction: column;
+  }
+
+  .deal-actions button {
+    width: 100%;
+  }
+}

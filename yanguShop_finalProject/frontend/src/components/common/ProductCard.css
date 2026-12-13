@@ -1,0 +1,513 @@
+/*
+This stylesheet presents product cards with prices, availability, and actions.
+AI contribution: 42%; Personal effort: 58%.
+AI helped me review how product details fit within the card layout.
+I learned to keep product actions consistent across the catalog.
+*/
+
+/* ═══════════════════════════════════════════════
+   Yangu – ProductCard  (approved ✓ design)
+   Brand colors:
+     --navy    #053262   → Add to Cart button
+     --purple  #710056   → card border + accent
+     --orange  #ef8121   → Quick View button
+     --bg      #fafafa   → card background
+     --red     #b42318   → discount badge
+     --green   #226b20   → in-stock / positive cues
+   ═══════════════════════════════════════════════ */
+
+/* ── Card shell ── */
+.pc-card {
+  display: flex;
+  flex-direction: column;
+  background: #fafafa;
+  border: 2.5px solid #710056;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 4px 16px rgba(113, 0, 86, 0.10);
+  height: 100%;
+  font-family: inherit;
+}
+
+.pc-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(113, 0, 86, 0.18);
+}
+
+/* ── Hero image — large square picture filling the top of the card ── */
+.pc-image-wrap {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f5f5f5;
+  position: relative;
+  flex: 0 0 auto;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+/* Browsers without aspect-ratio support still get a square box. */
+@supports not (aspect-ratio: 1 / 1) {
+  .pc-image-wrap { height: 0; padding-top: 100%; }
+}
+
+.pc-image-wrap:hover {
+  opacity: 0.95;
+}
+
+.pc-image-wrap:focus {
+  outline: 2px solid #710056;
+  outline-offset: 2px;
+}
+
+.pc-card .pc-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  transition: transform 0.35s ease;
+}
+
+/* The shop logo stands in when a product has no picture: show it whole, not cropped. */
+.pc-card .pc-image--placeholder {
+  object-fit: contain;
+  padding: 18%;
+  background: #f5f5f5;
+}
+
+.pc-card:hover .pc-image:not(.pc-image--placeholder) {
+  transform: scale(1.05);
+}
+
+/* Discount badge — top-right over image */
+.pc-badge {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+  background: #b42318;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+}
+
+/* ── Card body ── */
+.pc-body {
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+/* Product name — bold italic, Playfair */
+.pc-name-link {
+  text-decoration: none;
+}
+
+.pc-name {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(15px, 1.4vw, 19px);
+  color: #032244;
+  line-height: 1.25;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pc-name-link:hover .pc-name {
+  color: #710056;
+}
+
+/* ── Price row ── */
+.pc-price-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pc-price {
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-weight: 700;
+  color: #032244;
+}
+
+.pc-old-price {
+  font-size: clamp(12px, 1vw, 14px);
+  color: #999;
+  text-decoration: line-through;
+}
+
+/* Inline badge variant for quick-view */
+.qv-badge-inline {
+  position: static;
+  display: inline-block;
+}
+
+/* ── Rating ── */
+.pc-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #444;
+}
+
+.pc-star {
+  color: #ef8121;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.pc-rating-val {
+  font-weight: 600;
+  color: #032244;
+}
+
+.pc-rating-count {
+  color: #888;
+  font-size: 12px;
+}
+
+/* ── Action buttons ── */
+.pc-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  justify-content: center;
+}
+
+/* Add to Cart — navy pill */
+.pc-btn-add {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #053262;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  min-height: 36px;
+  touch-action: manipulation;
+}
+
+.pc-btn-add:hover:not(:disabled) {
+  background: #053262;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(3, 34, 68, 0.3);
+}
+
+.pc-btn-add:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.pc-btn-add:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Details — orange pill */
+.pc-btn-view {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ef8121;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+  min-height: 36px;
+  touch-action: manipulation;
+}
+
+.pc-btn-view:hover {
+  background: #ef8121;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(239, 129, 33, 0.3);
+}
+
+.pc-btn-view:active {
+  transform: translateY(0);
+}
+
+/* Mobile improvements for ProductCard */
+@media (max-width: 768px) {
+  .pc-card {
+    border-radius: 14px;
+  }
+
+  .pc-body {
+    padding: 12px 14px 16px;
+    gap: 6px;
+  }
+
+  .pc-name {
+    font-size: clamp(13px, 1.2vw, 17px);
+  }
+
+  .pc-price-row {
+    gap: 6px;
+  }
+
+  .pc-price {
+    font-size: clamp(13px, 1.1vw, 16px);
+  }
+
+  .pc-actions {
+    gap: 6px;
+    padding-top: 6px;
+  }
+
+  .pc-btn-add,
+  .pc-btn-view {
+    min-height: 40px;
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+      QUICK VIEW MODAL
+   ═══════════════════════════════════════════════ */
+.qv-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 34, 68, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  backdrop-filter: blur(3px);
+}
+
+.qv-modal {
+  background: #fafafa;
+  border-radius: 20px;
+  border: 2px solid #710056;
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 24px 64px rgba(113, 0, 86, 0.22);
+  overflow: hidden;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.qv-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #710056;
+  z-index: 10;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.qv-body {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+}
+
+.qv-img-panel {
+  flex: 0 0 45%;
+  background: #f7ecf4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px;
+  gap: 14px;
+}
+
+.qv-main-img {
+  width: 100%;
+  height: 320px;
+  max-height: 320px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 12px;
+  display: block;
+}
+
+.qv-thumbs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.qv-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  opacity: 0.7;
+  transition: all 0.2s ease;
+}
+
+.qv-thumb--active {
+  border-color: #710056;
+  opacity: 1;
+}
+
+.qv-thumb:hover {
+  opacity: 1;
+}
+
+.qv-info {
+  flex: 1;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: inherit;
+}
+
+.qv-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 24px;
+  color: #032244;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.qv-price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.qv-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #666;
+}
+
+.qv-meta {
+  font-size: 14px;
+  color: #666;
+}
+
+.qv-desc {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.qv-actions-row {
+  margin-top: auto;
+  padding-top: 0;
+}
+
+/* ═══════════════════════════════════════════════
+      RESPONSIVE
+   ═══════════════════════════════════════════════ */
+@media (max-width: 880px) {
+  .qv-body {
+    flex-direction: column;
+  }
+
+  .qv-img-panel {
+    flex: none;
+    width: 100%;
+    max-height: 260px;
+    padding: 20px;
+  }
+
+  .qv-info {
+    padding: 20px 24px 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pc-body {
+    padding: 12px 13px 15px;
+    gap: 7px;
+  }
+
+  .pc-btn-add,
+  .pc-btn-view {
+    padding: 7px 8px;
+    font-size: 10px;
+    min-height: 28px;
+  }
+
+  .qv-modal {
+    border-radius: 14px;
+  }
+
+  .qv-info {
+    padding: 16px 18px 22px;
+  }
+}
+/* Small phones (two cards per row): stack the two buttons so neither is cut off. */
+@media (max-width: 600px) {
+  .pc-card .pc-actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pc-card .pc-btn-add,
+  .pc-card .pc-btn-view {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    font-size: 11px;
+  }
+}

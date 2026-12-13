@@ -1,0 +1,25 @@
+/*
+This stylesheet arranges account preference controls and their labels.
+AI contribution: 32%; Personal effort: 68%.
+AI helped me check the spacing around preference toggles.
+I learned to keep each setting connected to a clear label.
+*/
+
+.pc-select {
+  display: inline-flex; align-items: center; gap: 4px; color: var(--gray-700);
+  border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 0 4px 0 8px; background: var(--white);
+}
+.pc-select:focus-within { box-shadow: var(--focus-ring); border-color: var(--brand-navy); }
+.pc-select select {
+  border: 0; background: transparent; font: inherit; font-size: var(--text-xs); font-weight: 600;
+  color: var(--brand-navy); padding: 4px 2px; cursor: pointer; outline: none; max-width: 150px;
+}
+.pc-select.is-compact select { max-width: 140px; }
+
+.pc-prompt { background: var(--navy-50); border-bottom: 1px solid var(--border); }
+.pc-prompt-inner { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+.pc-prompt-icon { color: var(--brand-navy); flex: 0 0 auto; }
+.pc-prompt-text { margin: 0; flex: 1 1 280px; font-size: var(--text-sm); color: var(--gray-700); }
+.pc-prompt-text strong { color: var(--brand-navy); }
+.pc-prompt-error { color: var(--color-danger); }
+.pc-prompt-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

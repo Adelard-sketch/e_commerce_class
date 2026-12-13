@@ -1,0 +1,13 @@
+# YanguShop local/generated files
+yanguShop-api/.env
+.yanguShop-api/.env.php
+yanguShop-api/.env.php
+**/node_modules/
+**/vendor/
+yanguShop-api/storage/
+yanguShop-api/bootstrap/cache/
+**/*.log
+.env.testing
+**/.env.testing
+
+**/.env

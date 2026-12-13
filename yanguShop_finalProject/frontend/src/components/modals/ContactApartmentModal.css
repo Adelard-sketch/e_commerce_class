@@ -1,0 +1,268 @@
+/*
+This stylesheet presents the apartment contact form inside its modal dialog.
+AI contribution: 38%; Personal effort: 62%.
+AI helped me check the modal form spacing and narrow-screen behavior.
+I learned to keep the contact action focused and easy to complete.
+*/
+
+/* ── Modal Overlay ────────────────────────────── */
+
+.contact-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Modal Content ─────────────────────────────── */
+
+.contact-modal-content {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  max-width: 500px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ── Modal Header ──────────────────────────────── */
+
+.contact-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px;
+  border-bottom: 1px solid #e5e7eb;
+  gap: 16px;
+}
+
+.contact-modal-header div {
+  flex: 1;
+}
+
+.contact-modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #053262;
+  margin: 0 0 4px 0;
+  font-family: inherit;
+}
+
+.contact-modal-subtitle {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+  font-family: inherit;
+}
+
+.contact-modal-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.contact-modal-close:hover {
+  color: #333;
+}
+
+/* ── Form ──────────────────────────────────────── */
+
+.contact-form {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Form Error ────────────────────────────────── */
+
+.contact-form-error {
+  background: #fee;
+  border: 1px solid #fdecea;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #b42318;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+}
+
+/* ── Form Group ────────────────────────────────── */
+
+.contact-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  font-family: inherit;
+}
+
+.required {
+  color: #b42318;
+}
+
+/* ── Form Input ────────────────────────────────── */
+
+.contact-form-input,
+.contact-form-textarea {
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: white;
+}
+
+.contact-form-input:focus,
+.contact-form-textarea:focus {
+  outline: none;
+  border-color: #053262;
+  box-shadow: 0 0 0 3px rgba(3, 34, 68, 0.1);
+}
+
+.contact-form-input:disabled,
+.contact-form-textarea:disabled {
+  background: #f9f9f9;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.contact-form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* ── Form Actions ──────────────────────────────── */
+
+.contact-form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 8px;
+}
+
+.contact-btn-cancel,
+.contact-btn-submit {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.contact-btn-cancel {
+  background: #f0f0f0;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.contact-btn-cancel:hover:not(:disabled) {
+  background: #e8e8e8;
+}
+
+.contact-btn-submit {
+  background: #053262;
+  color: white;
+}
+
+.contact-btn-submit:hover:not(:disabled) {
+  background: #053262;
+  box-shadow: 0 2px 8px rgba(3, 34, 68, 0.3);
+}
+
+.contact-btn-cancel:disabled,
+.contact-btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Responsive ────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .contact-modal-content {
+    max-width: 100%;
+    max-height: 90vh;
+  }
+
+  .contact-modal-header {
+    padding: 16px;
+  }
+
+  .contact-form {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .contact-modal-title {
+    font-size: 16px;
+  }
+
+  .contact-form-label {
+    font-size: 12px;
+  }
+
+  .contact-form-input,
+  .contact-form-textarea {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  .contact-btn-cancel,
+  .contact-btn-submit {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+}

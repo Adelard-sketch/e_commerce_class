@@ -1,0 +1,475 @@
+/*
+This stylesheet arranges promo-code settings, limits, and usage details.
+AI contribution: 33%; Personal effort: 67%.
+AI helped me refine the promo form and its validation hints.
+I learned to place usage rules close to the fields they affect.
+*/
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   AdminPromos Styles
+═══════════════════════════════════════════════════════════════════════════ */
+
+.ap-page {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.ap-loading {
+  padding: 48px 24px;
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.ap-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.ap-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 4px;
+}
+
+.ap-subtitle {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+}
+
+.ap-btn {
+  padding: 10px 18px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ap-btn:hover {
+  background: #f5f5f5;
+  border-color: #bbb;
+}
+
+.ap-btn-primary {
+  background: #710056;
+  color: white;
+  border-color: #710056;
+}
+
+.ap-btn-primary:hover {
+  background: #52003e;
+  border-color: #52003e;
+}
+
+.ap-btn-danger {
+  background: #b42318;
+  color: white;
+  border-color: #b42318;
+}
+
+.ap-btn-danger:hover {
+  background: #b42318;
+  border-color: #b42318;
+}
+
+/* ── Stats ────────────────────────────────────────────────────────────── */
+.ap-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.ap-stat {
+  background: white;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.ap-stat-label {
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.ap-stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.ap-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ap-pill-success {
+  background: #e8f7ef;
+  color: #226b20;
+}
+
+.ap-pill-danger {
+  background: #fdecea;
+  color: #b42318;
+}
+
+/* ── Filter ──────────────────────────────────────────────────────────── */
+.ap-filterbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.ap-filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ap-filter-btn {
+  padding: 8px 14px;
+  border: 1px solid #e0e0e0;
+  background: white;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #666;
+}
+
+.ap-filter-btn:hover {
+  border-color: #710056;
+  color: #710056;
+}
+
+.ap-filter-btn.active {
+  background: #710056;
+  color: white;
+  border-color: #710056;
+}
+
+.ap-search {
+  margin-left: auto;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  width: 200px;
+}
+
+.ap-search::placeholder {
+  color: #aaa;
+}
+
+/* ── Table ───────────────────────────────────────────────────────────── */
+.ap-table-wrap {
+  background: white;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ap-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ap-table thead {
+  background: #fafafa;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.ap-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-right: 1px solid #f0f0f0;
+}
+
+.ap-table th:last-child {
+  border-right: none;
+}
+
+.ap-table td {
+  padding: 14px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid #f0f0f0;
+  border-right: 1px solid #f0f0f0;
+}
+
+.ap-table td:last-child {
+  border-right: none;
+}
+
+.ap-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.ap-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ap-badge-active {
+  background: #e8f7ef;
+  color: #226b20;
+}
+
+.ap-badge-inactive {
+  background: #fdecea;
+  color: #b42318;
+}
+
+.ap-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ap-btn-sm {
+  padding: 6px 10px;
+  font-size: 12px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #333;
+}
+
+.ap-btn-sm:hover {
+  background: #f5f5f5;
+  border-color: #bbb;
+}
+
+.ap-btn-sm.ap-btn-danger {
+  background: #b42318;
+  color: white;
+  border-color: #b42318;
+}
+
+.ap-btn-sm.ap-btn-danger:hover {
+  background: #b42318;
+  border-color: #b42318;
+}
+
+/* ── Empty State ────────────────────────────────────────────────────── */
+.ap-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: #aaa;
+  font-size: 14px;
+}
+
+/* ── Modal ───────────────────────────────────────────────────────────── */
+.ap-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.ap-modal {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.ap-modal-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ap-modal-hd h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: #1a1a1a;
+}
+
+.ap-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.ap-close:hover {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.ap-modal-body {
+  padding: 24px;
+}
+
+.ap-form-group {
+  margin-bottom: 16px;
+}
+
+.ap-form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ap-form-group label.ap-checkbox {
+  display: flex;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0;
+  margin-bottom: 0;
+}
+
+.ap-form-group input,
+.ap-form-group select,
+.ap-form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.ap-form-group input:focus,
+.ap-form-group select:focus,
+.ap-form-group textarea:focus {
+  outline: none;
+  border-color: #710056;
+  box-shadow: 0 0 0 3px rgba(113, 0, 86, 0.1);
+}
+
+.ap-form-group input:disabled {
+  background: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.ap-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ap-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+  user-select: none;
+}
+
+/* Custom checkbox styling */
+.ap-checkbox input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ap-checkbox input[type="checkbox"]:hover {
+  border-color: #710056;
+  background: #fafafa;
+}
+
+.ap-checkbox input[type="checkbox"]:checked {
+  background: #710056;
+  border-color: #710056;
+  position: relative;
+}
+
+/* Checkmark for checked state */
+.ap-checkbox input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ap-modal-ft {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 16px 24px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.ap-modal-ft .ap-btn {
+  min-width: 100px;
+}

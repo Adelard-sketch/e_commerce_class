@@ -1,0 +1,403 @@
+/*
+This stylesheet presents the completed checkout confirmation and order details.
+AI contribution: 47%; Personal effort: 53%.
+AI helped me make the confirmation details easier to scan.
+I learned to show the order result before optional follow-up information.
+*/
+
+.success-page {
+  min-height: calc(100vh - 80px);
+  background: #f5f7fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 12px;
+}
+
+.success-container {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #e0e0e0;
+  border-top-color: #053262;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.success-card,
+.error-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.success-icon {
+  width: 52px;
+  height: 52px;
+  background: #00bf63;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin: 0 auto 14px;
+  box-shadow: 0 4px 14px rgba(0, 191, 99, 0.24);
+}
+
+.success-icon svg,
+.error-icon svg {
+  flex-shrink: 0;
+}
+
+.error-icon {
+  width: 80px;
+  height: 80px;
+  background: #b42318;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  margin: 0 auto 24px;
+  box-shadow: 0 8px 24px rgba(180, 35, 24, 0.3);
+}
+
+.success-card h1 {
+  font-size: 25px;
+  color: #1a1a1a;
+  margin: 0 0 6px;
+}
+
+.error-card h2 {
+  font-size: 24px;
+  color: #1a1a1a;
+  margin: 0 0 8px 0;
+}
+
+.success-message {
+  color: #666;
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.error-card p {
+  color: #666;
+  font-size: 16px;
+  margin: 0 0 24px 0;
+}
+
+.order-confirmation {
+  background: #fff;
+  border: 1px solid #d5e0ec;
+  border-top: 4px solid #053262;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 18px 0;
+  text-align: left;
+  box-shadow: 0 4px 16px rgba(5, 50, 98, 0.07);
+}
+
+.receipt-brand {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #ef8121;
+}
+
+.receipt-brand img {
+  display: block;
+  width: 168px;
+  max-width: 100%;
+  height: auto;
+}
+
+.confirmation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.confirmation-section {
+  margin-bottom: 14px;
+}
+
+.confirmation-section:last-child {
+  margin-bottom: 0;
+}
+
+.confirmation-section h3 {
+  font-size: 12px;
+  font-weight: 600;
+  color: #053262;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-item {
+  display: grid;
+  grid-template-columns: minmax(68px, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eef3f8;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-item .label {
+  color: #666;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.detail-item .value {
+  color: #1a1a1a;
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.detail-item .amount {
+  color: #053262;
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.receipt-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #053262;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.receipt-total strong {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.next-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.next-steps li {
+  padding: 10px 0;
+  color: #333;
+  font-size: 13px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.next-steps li:last-child {
+  border-bottom: none;
+}
+
+.success-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-retry {
+  flex: 1;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: #053262;
+  color: white;
+  box-shadow: 0 4px 15px rgba(5, 50, 98, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(5, 50, 98, 0.4);
+}
+
+.btn-secondary {
+  background: white;
+  color: #053262;
+  border: 2px solid #053262;
+}
+
+.btn-secondary:hover {
+  background: #f0f7ff;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #053262;
+  border: 1px dashed rgba(5, 50, 98, 0.16);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-actions { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
+.primary-actions > button { min-width:0; }
+.utility-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; align-items:center; }
+.btn-ghost { white-space:nowrap; }
+
+.items-list { list-style:none; padding:0; margin:0; }
+.item-row { display:flex; gap:12px; align-items:center; padding:8px 0; border-bottom:1px solid #eef3f8; }
+.item-row:last-child { border-bottom:none; }
+.item-meta { display:flex; flex-direction:column; min-width:0; flex:1; }
+.item-name { font-weight:600; color:#032244; font-size:13px; overflow-wrap:anywhere; }
+.item-qty { font-size:12px; color:#555; }
+.item-total { color:#053262; font-size:13px; white-space:nowrap; }
+.monospace { font-family: 'Courier New', monospace; }
+
+.btn-retry {
+  background: #b42318;
+  color: white;
+  box-shadow: 0 4px 15px rgba(180, 35, 24, 0.3);
+  margin-top: 16px;
+}
+
+.btn-retry:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(180, 35, 24, 0.4);
+}
+
+.support-text {
+  color: #666;
+  font-size: 13px;
+  margin: 0;
+}
+
+.support-text a {
+  color: #053262;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.support-text a:hover {
+  text-decoration: underline;
+}
+
+/* Error Card Styling */
+.error-card {
+  background: #fff5f5;
+  border: 2px solid #b42318;
+}
+
+.error-card h2 {
+  color: #b42318;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .success-card,
+  .error-card {
+    padding: 18px;
+  }
+
+  .success-icon,
+  .error-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 26px;
+  }
+
+  .success-card h1 {
+    font-size: 22px;
+  }
+
+  .primary-actions { grid-template-columns:1fr; }
+  .utility-actions { justify-content:flex-start; }
+
+  .order-confirmation { padding: 14px; margin: 16px 0; }
+  .receipt-brand { margin-bottom: 12px; padding-bottom: 12px; }
+  .confirmation-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .utility-actions { justify-content:flex-start; }
+}
+
+@media print {
+  @page { margin: 12mm; }
+  body * { visibility: hidden !important; }
+  .order-confirmation,
+  .order-confirmation * { visibility: visible !important; }
+  .order-confirmation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: auto;
+    max-width: 560px;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    border: 0;
+    border-radius: 0;
+  }
+  .receipt-brand {
+    min-height: 0;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+  }
+  .receipt-brand img { width: 150px; }
+  .confirmation-grid { display: block; }
+  .confirmation-section:not(.items-section) { display: none; }
+  .confirmation-section.items-section { margin: 0; }
+  .confirmation-section.items-section h3 { margin-bottom: 6px; }
+  .item-row { padding: 8px 0; }
+  .receipt-total {
+    margin-top: 12px;
+    padding: 10px 0 0;
+    border-radius: 0;
+    border-top: 1px solid #053262;
+    background: #fff;
+    color: #053262;
+  }
+  .receipt-total strong {
+    color: #053262;
+  }
+  .order-confirmation { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

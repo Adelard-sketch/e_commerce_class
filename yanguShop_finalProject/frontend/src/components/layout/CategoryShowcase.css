@@ -1,0 +1,459 @@
+/*
+This stylesheet arranges the home page category showcase tiles.
+AI contribution: 36%; Personal effort: 64%.
+AI helped me refine the category tile spacing and image balance.
+I learned to keep category choices recognizable at every screen size.
+*/
+
+/* ═══════════════════════════════════════════════════════════
+   YANGU — Category Showcase
+   Brand: #053262 navy · #710056 purple · #ef8121 orange · #226b20 green
+   Theme: White background, editorial bento grid, vibrant accents
+═══════════════════════════════════════════════════════════ */
+
+.cs-section {
+  --navy:   #053262;
+  --purple: #710056;
+  --orange: #ef8121;
+  --green:  #226b20;
+  --bg:     #fafafa;
+  --gap:    12px;
+  --radius: 18px;
+
+  background: #ffffff;
+  padding: 36px 28px 40px;
+  font-family: inherit;
+}
+
+/* ══════════════════════════════
+   HEADER
+══════════════════════════════ */
+.cs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1280px;
+  margin: 0 auto 20px;
+}
+
+.cs-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cs-eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--orange);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--orange);
+  border-radius: 2px;
+}
+
+.cs-heading {
+  font-family: inherit;
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.cs-subhead {
+  font-size: 13.5px;
+  color: #667;
+  line-height: 1.6;
+  margin: 0;
+  text-align: right;
+  max-width: 240px;
+  font-weight: 300;
+}
+
+/* ══════════════════════════════
+   BENTO GRID
+══════════════════════════════ */
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 320px 220px;
+  gap: var(--gap);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Slot assignments */
+.cs-card:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; } /* apartments - tall hero */
+.cs-card:nth-child(2) { grid-column: 3 / 5; grid-row: 1; }      /* women - medium */
+.cs-card:nth-child(3) { grid-column: 5 / 7; grid-row: 1; }      /* drinks - medium */
+.cs-card:nth-child(4) { grid-column: 3 / 5; grid-row: 2; }      /* men - bottom left */
+.cs-card:nth-child(5) { grid-column: 5 / 6; grid-row: 2; }      /* shoes - small */
+.cs-card:nth-child(6) { grid-column: 6 / 7; grid-row: 2; }      /* phones - small */
+.cs-card:nth-child(7) { display: none; }                        /* laptops - hidden on desktop */
+
+/* ══════════════════════════════
+   CARD BASE
+══════════════════════════════ */
+.cs-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  cursor: pointer;
+  background: #032244;
+
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+
+  box-shadow: 0 2px 12px rgba(3, 34, 68, 0.10);
+}
+
+.cs-card.cs-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Accent top border per card */
+.cs-card:nth-child(1) { border-top: 3.5px solid var(--navy); }
+.cs-card:nth-child(2) { border-top: 3.5px solid var(--purple); }
+.cs-card:nth-child(3) { border-top: 3.5px solid var(--orange); }
+.cs-card:nth-child(4) { border-top: 3.5px solid var(--green); }
+.cs-card:nth-child(5) { border-top: 3.5px solid var(--navy); }
+.cs-card:nth-child(6) { border-top: 3.5px solid var(--purple); }
+.cs-card:nth-child(7) { border-top: 3.5px solid var(--green); }
+
+.cs-card:hover {
+  box-shadow:
+    0 0 0 2px var(--orange),
+    0 16px 48px rgba(3, 34, 68, 0.22);
+  z-index: 2;
+  transform: translateY(-4px) scale(1.005);
+  transition:
+    box-shadow 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Image ── */
+.cs-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.cs-img-zoom { transform: scale(1.08); }
+
+/* ── Gradient scrim ── */
+.cs-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 34, 68, 0.08);
+}
+
+/* ── Label block ── */
+.cs-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform: translateY(4px);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-card:hover .cs-label { transform: translateY(0); }
+
+.cs-kicker {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.cs-card:nth-child(1) .cs-kicker { color: #00bf63; }
+.cs-card:nth-child(2) .cs-kicker { color: #ead0e2; }
+.cs-card:nth-child(3) .cs-kicker { color: #fbdcc0; }
+.cs-card:nth-child(4) .cs-kicker { color: #00bf63; }
+.cs-card:nth-child(5) .cs-kicker { color: #d5e0ec; }
+.cs-card:nth-child(6) .cs-kicker { color: #ead0e2; }
+.cs-card:nth-child(7) .cs-kicker { color: #00bf63; }
+
+.cs-title {
+  font-family: inherit;
+  font-size: clamp(17px, 1.8vw, 24px);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.cs-card:nth-child(1) .cs-title { font-size: clamp(22px, 2.4vw, 34px); }
+
+.cs-desc {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.62);
+  margin: 3px 0 0;
+  line-height: 1.5;
+  font-weight: 300;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.28s ease 0.06s, max-height 0.28s ease;
+}
+
+.cs-card:hover .cs-desc { opacity: 1; max-height: 40px; }
+
+/* ── CTA chip ── */
+.cs-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(239, 129, 33, 0.22);
+  border: 1.5px solid rgba(239, 129, 33, 0.6);
+  border-radius: 50px;
+  padding: 6px 13px 6px 11px;
+  width: fit-content;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.22s ease 0.1s, transform 0.22s ease 0.1s, background 0.18s ease;
+  cursor: pointer;
+}
+
+.cs-card:hover .cs-cta { opacity: 1; transform: translateY(0); }
+.cs-cta:hover { background: var(--orange); border-color: var(--orange); }
+
+/* ── Corner badge ── */
+.cs-corner {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cs-corner::after {
+  content: '↗';
+  font-size: 13px;
+  color: #fff;
+  line-height: 1;
+}
+
+.cs-card:nth-child(1) .cs-corner { background: var(--green); }
+.cs-card:nth-child(2) .cs-corner { background: var(--purple); }
+.cs-card:nth-child(3) .cs-corner { background: var(--orange); }
+.cs-card:nth-child(4) .cs-corner { background: var(--green); }
+.cs-card:nth-child(5) .cs-corner { background: var(--navy); }
+.cs-card:nth-child(6) .cs-corner { background: var(--purple); }
+.cs-card:nth-child(7) .cs-corner { background: var(--green); }
+
+.cs-card:hover .cs-corner { opacity: 1; transform: scale(1); }
+
+/* ── Loading ── */
+.cs-loading-text {
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 1100px) {
+  .cs-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 280px 200px;
+  }
+  .cs-card:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; } /* apartments - tall hero */
+  .cs-card:nth-child(2) { grid-column: 3 / 5; grid-row: 1; }      /* women - wide */
+  .cs-card:nth-child(3) { grid-column: 3 / 4; grid-row: 2; }      /* drinks - small */
+  .cs-card:nth-child(4) { grid-column: 4 / 5; grid-row: 2; }      /* men - small */
+  .cs-card:nth-child(5) { display: none; }                        /* shoes - hidden */
+  .cs-card:nth-child(6) { display: none; }                        /* phones - hidden */
+  .cs-card:nth-child(7) { display: none; }                        /* laptops - hidden */
+}
+
+@media (max-width: 768px) {
+  .cs-section { padding: 28px 14px 32px; }
+  .cs-header { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
+  .cs-subhead { text-align: left; max-width: 100%; }
+  .cs-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 200px 165px 165px 165px;
+    gap: 10px;
+  }
+  .cs-card:nth-child(1) { grid-column: 1 / 2; grid-row: 1; }      /* apartments */
+  .cs-card:nth-child(2) { grid-column: 2 / 3; grid-row: 1; }      /* women */
+  .cs-card:nth-child(3) { grid-column: 1 / 2; grid-row: 2; }      /* drinks */
+  .cs-card:nth-child(4) { grid-column: 2 / 3; grid-row: 2; }      /* men */
+  .cs-card:nth-child(5) { grid-column: 1 / 2; grid-row: 3; display: block; } /* shoes */
+  .cs-card:nth-child(6) { grid-column: 2 / 3; grid-row: 3; display: block; } /* phones */
+  .cs-card:nth-child(7) { grid-column: 1 / 3; grid-row: 4; display: block; } /* laptops */
+
+  .cs-desc { opacity: 1; max-height: 40px; }
+  .cs-cta  { opacity: 1; transform: none; }
+  .cs-label { transform: none; }
+  .cs-corner { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 480px) {
+  .cs-section { padding: 22px 12px 26px; }
+  .cs-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 10px;
+  }
+  .cs-card,
+  .cs-card:nth-child(1),
+  .cs-card:nth-child(2),
+  .cs-card:nth-child(3),
+  .cs-card:nth-child(4),
+  .cs-card:nth-child(5) {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 185px;
+    display: block;
+  }
+}
+/* ═
+═════════════════════════════════════════════
+   Horizontal Category Buttons (matching your image)
+══════════════════════════════════════════════ */
+
+.category-showcase-horizontal {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.category-buttons-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 4px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.category-buttons-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.category-btn {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background: #032244;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 44px;
+}
+
+.category-btn:hover {
+  background: #053262;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.category-btn.active {
+  background: #ef8121;
+  color: #fff;
+}
+
+.category-btn.active:hover {
+  background: #ef8121;
+}
+
+/* Special styling for apartments button */
+.category-btn.apartments-btn {
+  background: #ef8121;
+  color: #fff;
+}
+
+.category-btn.apartments-btn:hover {
+  background: #ef8121;
+}
+
+.cs-loading-text {
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .category-showcase-horizontal {
+    padding: 12px 0;
+  }
+  
+  .category-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .category-buttons-scroll {
+    gap: 6px;
+    padding: 0 2px;
+  }
+  
+  .category-btn {
+    padding: 8px 14px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+}

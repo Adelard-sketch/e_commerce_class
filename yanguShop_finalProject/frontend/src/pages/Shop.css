@@ -1,0 +1,21 @@
+/*
+This stylesheet lays out the product grid, category filters, and shop controls.
+AI contribution: 49%; Personal effort: 51%.
+AI helped me tune the product grid and filter spacing.
+I learned to keep browsing controls clear as the grid changes size.
+*/
+
+.shop-page { padding-top: 28px; padding-bottom: 48px; }
+.shop-head { margin-bottom: 16px; }
+.shop-categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: thin; }
+.shop-categories .cat-chip { flex-shrink: 0; min-height: 34px; padding: 6px 14px; font-size: var(--text-sm); }
+.shop-filters { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; margin-bottom: 20px; }
+.shop-filters .ys-input-group { flex: 1 1 260px; }
+.shop-filters .ys-select { width: auto; flex: 0 1 220px; }
+@media (max-width: 640px) { .shop-page { padding-top: 16px; } .shop-filters .ys-select { flex: 1 1 45%; } }
+
+/* Chip style shared with the admin catalogue screens */
+.cat-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-pill); border: 1px solid var(--gray-300); background: var(--white); color: var(--gray-700); font-size: var(--text-xs); font-weight: 500; cursor: pointer; white-space: nowrap; }
+.cat-chip:hover { border-color: var(--brand-navy); color: var(--brand-navy); }
+.cat-chip.on { background: var(--brand-navy); border-color: var(--brand-navy); color: var(--white); }
+.shop-available { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--gray-700); cursor: pointer; }

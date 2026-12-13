@@ -1,0 +1,146 @@
+/*
+This stylesheet arranges the live conversation list and message thread for desktop and mobile.
+AI contribution: 95%; Personal effort: 5%.
+AI helped me check the two-pane chat layout and its mobile behavior.
+I learned that chat needs a clear way to move between conversations and messages.
+*/
+
+/* Live chat workspace: conversation sidebar + thread. Mobile shows one pane at a time. */
+.cw {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  height: calc(100vh - var(--topbar-height) - 48px);
+  min-height: 480px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.cw-pad { padding: 12px; }
+
+/* ---- sidebar ---- */
+.cw-sidebar { display: flex; flex-direction: column; border-right: 1px solid var(--border); min-height: 0; }
+.cw-sidebar-head { padding: 14px 14px 8px; display: grid; gap: 10px; border-bottom: 1px solid var(--border); }
+.cw-sidebar-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cw-sidebar-title h2 { font-size: var(--text-lg); margin: 0; color: var(--brand-navy); }
+.cw-conn { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-xs); color: var(--text-muted); white-space: nowrap; }
+.cw-conn.is-live { color: var(--color-success); }
+.cw-new-btn { justify-content: center; }
+.cw-search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: var(--radius); padding: 0 10px; color: var(--text-muted); background: var(--white); }
+.cw-search:focus-within { box-shadow: var(--focus-ring); border-color: var(--brand-navy); }
+.cw-search input { border: 0; outline: 0; padding: 9px 0; width: 100%; font: inherit; background: transparent; color: var(--text); }
+.cw-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.cw-tabs button {
+  border: 0; background: transparent; padding: 6px 10px; border-radius: var(--radius-pill);
+  font: inherit; font-size: var(--text-sm); color: var(--text-muted); cursor: pointer;
+}
+.cw-tabs button.active { background: var(--navy-50, #e8eef6); color: var(--brand-navy); font-weight: 600; }
+.cw-unread-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--text-muted); cursor: pointer; }
+
+.cw-list { flex: 1; overflow-y: auto; min-height: 0; }
+.cw-list ul { list-style: none; margin: 0; padding: 0; }
+.cw-item {
+  width: 100%; display: flex; gap: 10px; text-align: left; padding: 12px 14px;
+  border: 0; border-bottom: 1px solid var(--border); background: transparent; cursor: pointer; font: inherit; color: var(--text);
+}
+.cw-item:hover { background: var(--gray-50); }
+.cw-item.active { background: var(--navy-50, #e8eef6); box-shadow: inset 3px 0 0 var(--brand-navy); }
+.cw-item.unread strong, .cw-item.unread .cw-item-preview { font-weight: 700; color: var(--text); }
+.cw-avatar {
+  position: relative; flex: 0 0 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--brand-navy); color: var(--white); font-size: var(--text-sm); font-weight: 700;
+}
+.cw-dot { position: absolute; right: 0; bottom: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--brand-green); border: 2px solid var(--white); }
+.cw-item-body { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.cw-item-top { display: flex; justify-content: space-between; gap: 8px; }
+.cw-item-top strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.cw-item-top time { font-size: var(--text-xs); color: var(--text-muted); white-space: nowrap; }
+.cw-item-subject, .cw-item-preview { font-size: var(--text-sm); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cw-item-subject { color: var(--gray-700); }
+.cw-you { color: var(--text-muted); font-weight: 400; }
+.cw-item-meta { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.cw-unread {
+  margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-pill);
+  background: var(--brand-orange); color: var(--white); font-size: var(--text-xs); font-weight: 700; display: grid; place-items: center;
+}
+.cw-skeleton { list-style: none; margin: 0; padding: 12px 14px; display: grid; gap: 14px; }
+.cw-skeleton li { display: grid; gap: 6px; }
+.cw-skeleton span { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--gray-100), var(--gray-200), var(--gray-100)); background-size: 200% 100%; animation: cw-shimmer 1.2s infinite; }
+.cw-skeleton span + span { width: 70%; }
+@keyframes cw-shimmer { to { background-position: -200% 0; } }
+
+/* ---- thread ---- */
+.cw-thread { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--gray-50); }
+.cw-placeholder { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--text-muted); padding: 24px; }
+.cw-thread-head { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.cw-back { display: none; }
+.cw-thread-who { display: grid; min-width: 0; flex: 1; }
+.cw-thread-who strong { font-size: var(--text-base); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cw-presence { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--text-muted); }
+.cw-presence i { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-400, #9ca3af); }
+.cw-presence.on i { background: var(--brand-green); }
+.cw-thread-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cw-select { width: auto; padding-top: 6px; padding-bottom: 6px; font-size: var(--text-sm); }
+.cw-thread-sub { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 16px; font-size: var(--text-sm); color: var(--gray-700); background: var(--surface); border-bottom: 1px solid var(--border); }
+.cw-contact { display: inline-flex; gap: 14px; flex-wrap: wrap; color: var(--text-muted); }
+.cw-contact a { display: inline-flex; align-items: center; gap: 4px; color: var(--brand-navy); }
+
+.cw-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-height: 0; }
+.cw-older { display: flex; justify-content: center; margin-bottom: 8px; }
+.cw-empty-thread { text-align: center; color: var(--text-muted); margin: auto; }
+.cw-day { display: flex; justify-content: center; margin: 12px 0 6px; }
+.cw-day span { background: var(--white); border: 1px solid var(--border); padding: 2px 12px; border-radius: var(--radius-pill); font-size: var(--text-xs); color: var(--text-muted); }
+.cw-msg { display: flex; flex-direction: column; max-width: min(78%, 560px); }
+.cw-msg.mine { align-self: flex-end; align-items: flex-end; }
+.cw-msg.theirs { align-self: flex-start; align-items: flex-start; }
+.cw-author { font-size: var(--text-xs); color: var(--text-muted); margin: 8px 4px 2px; font-weight: 600; }
+.cw-bubble {
+  padding: 9px 13px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45;
+  background: var(--white); border: 1px solid var(--border); color: var(--text);
+}
+.cw-msg.mine .cw-bubble { background: var(--brand-navy); border-color: var(--brand-navy); color: var(--white); border-bottom-right-radius: 4px; }
+.cw-msg.theirs .cw-bubble { border-bottom-left-radius: 4px; }
+.cw-msg.failed .cw-bubble { opacity: 0.6; }
+.cw-meta { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-muted); margin: 2px 4px 4px; }
+.cw-read { color: var(--brand-green-dark); }
+.cw-retry { border: 0; background: none; color: var(--color-danger); font-size: var(--text-xs); cursor: pointer; padding: 0 4px; text-decoration: underline; }
+.cw-typing { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-sm); color: var(--text-muted); margin-top: 6px; }
+.cw-dots { display: inline-flex; gap: 3px; }
+.cw-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--gray-400, #9ca3af); animation: cw-bounce 1s infinite; }
+.cw-dots i:nth-child(2) { animation-delay: 0.15s; }
+.cw-dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes cw-bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-4px); } }
+
+.cw-composer { position: relative; display: flex; align-items: flex-end; gap: 8px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--border); }
+.cw-composer textarea {
+  flex: 1; resize: none; max-height: 140px; min-height: 42px; field-sizing: content;
+  border: 1px solid var(--border); border-radius: 20px; padding: 10px 14px; font: inherit; color: var(--text); background: var(--white);
+}
+.cw-composer textarea:focus { outline: 0; box-shadow: var(--focus-ring); border-color: var(--brand-navy); }
+.cw-send { width: 42px; height: 42px; padding: 0; border-radius: 50%; justify-content: center; }
+.cw-count { position: absolute; right: 70px; bottom: 2px; font-size: 11px; color: var(--text-muted); }
+.cw-closed-note { padding: 14px 16px; margin: 0; background: var(--surface); border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; font-size: var(--text-sm); }
+.cw-spin { animation: cw-rotate 0.9s linear infinite; }
+@keyframes cw-rotate { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cw-skeleton span, .cw-dots i, .cw-spin { animation: none; }
+}
+
+/* ---- tablets & phones: one pane at a time ---- */
+@media (max-width: 860px) {
+  .cw { grid-template-columns: 1fr; height: calc(100vh - var(--topbar-height) - 24px); border-radius: var(--radius); }
+  .cw-sidebar { border-right: 0; }
+  .cw.cw-has-thread .cw-sidebar { display: none; }
+  .cw:not(.cw-has-thread) .cw-thread { display: none; }
+  .cw-back { display: inline-flex; }
+  .cw-msg { max-width: 88%; }
+  .cw-thread-head { padding: 8px 10px; }
+  .cw-messages { padding: 12px 10px; }
+  .cw-composer { padding: 10px; }
+}
+@media (max-width: 520px) {
+  .cw-btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cw-thread-head .ys-badge { display: none; }
+}

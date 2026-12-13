@@ -1,0 +1,57 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+    # URL of this folder on the university server (the API lives at <this URL>/api).
+    # Change it if the API folder moves; the shop's own .htaccess uses the same idea.
+    RewriteBase /~borauzima.adelard/ecommerce-class/yanguShop-api/
+
+    # Pass the Authorization header (Sanctum tokens) through to PHP.
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect trailing slashes if not a folder.
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send every request that is not a real file to Laravel's front controller.
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Never serve settings or dot files if they are ever copied into this folder by mistake.
+<FilesMatch "^(\.env.*|yangushop\.config\.php|server\.php)$">
+    Require all denied
+</FilesMatch>
+
+
+# PHP limits for picture uploads when PHP runs as an Apache module (other hosts read .user.ini).
+# Added with Claude (Anthropic AI) on 13 December 2026.
+<IfModule mod_php.c>
+    php_flag file_uploads On
+    php_value upload_max_filesize 8M
+    php_value post_max_size 64M
+    php_value max_file_uploads 20
+    php_value memory_limit 256M
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag file_uploads On
+    php_value upload_max_filesize 8M
+    php_value post_max_size 64M
+    php_value max_file_uploads 20
+    php_value memory_limit 256M
+</IfModule>
+
+# never serve the PHP settings file itself
+<Files ".user.ini">
+    Require all denied
+</Files>
+
+# Compress API answers (JSON) to speed up the shop on slow connections.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE application/json text/html text/plain image/svg+xml
+</IfModule>

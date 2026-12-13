@@ -1,0 +1,19 @@
+/*
+This stylesheet organizes the admin overview, summary cards, and dashboard charts.
+AI contribution: 86%; Personal effort: 14%.
+AI helped me check the hierarchy between key metrics and supporting charts.
+I learned to make the most important figures stand out first.
+*/
+
+.adm-attention { list-style: none; margin: 0; padding: 8px 0; }
+.adm-attention a { display: flex; align-items: center; gap: 12px; padding: 10px 20px; color: var(--gray-700); text-decoration: none; font-size: var(--text-sm); }
+.adm-attention a:hover { background: var(--gray-25); color: var(--brand-navy); }
+.adm-attention-icon { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; background: var(--orange-50); color: var(--orange-700); }
+.adm-attention-arrow { margin-left: auto; color: var(--gray-400); flex-shrink: 0; }
+
+.adm-ranked { list-style: none; margin: 0; padding: 12px 20px; display: grid; gap: 14px; }
+.adm-ranked-row { display: flex; justify-content: space-between; gap: 12px; font-size: var(--text-sm); color: var(--gray-700); margin-bottom: 6px; }
+.adm-ranked-row strong { color: var(--gray-900); white-space: nowrap; }
+.adm-ranked-bar { height: 6px; border-radius: 3px; background: var(--gray-100); overflow: hidden; }
+.adm-ranked-bar span { display: block; height: 100%; border-radius: 3px; background: var(--brand-navy); }
+

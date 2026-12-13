@@ -1,0 +1,379 @@
+/*
+This stylesheet arranges rental search filters and apartment listing cards.
+AI contribution: 47%; Personal effort: 53%.
+AI helped me check the listing layout as filters wrap on smaller screens.
+I learned to preserve a clear path from search results to a rental detail.
+*/
+
+.apartments-page {
+  min-height: 100vh;
+  background: #f8f9fa;
+  padding-top: 20px;
+  position: relative;
+}
+
+/* ── Toast ── */
+.apt-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  animation: slideIn 0.3s ease;
+}
+.apt-toast--success { 
+  background: transparent; 
+  color: #226b20; 
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.apt-toast--error { 
+  background: #fdecea; 
+  color: #8f1c13; 
+  border: 1px solid #fdecea; 
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.apartments-hero {
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(5, 50, 98, 0.9),
+  url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200') center/cover;
+  z-index: 1;
+}
+
+.hero-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  max-width: 600px;
+  padding: 0 20px;
+}
+
+.hero-title {
+  font-size: 48px;
+  font-weight: 800;
+  margin: 0 0 16px 0;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+}
+
+.hero-subtitle {
+  font-size: 20px;
+  font-weight: 400;
+  margin: 0;
+  opacity: 0.95;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.apartments-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+.apartments-filters {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 40px;
+  padding: 24px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 200px;
+}
+
+.filter-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filter-select {
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #053262;
+  box-shadow: 0 0 0 3px rgba(5, 50, 98, 0.1);
+  color: #333;
+}
+
+.filter-select:hover {
+  border-color: #053262;
+  color: #333;
+}
+
+.filter-select option {
+  color: #333;
+  background: white;
+  padding: 8px;
+}
+
+.apartments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+  justify-items: center;
+}
+
+.apartments-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 20px;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid #f0f0f0;
+  border-top: 4px solid #053262;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.apartments-loading p {
+  font-size: 18px;
+  color: #666;
+  font-weight: 500;
+}
+
+.apartments-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 20px;
+  text-align: center;
+}
+
+.apartments-error h2 {
+  color: #b42318;
+  margin: 0;
+  font-size: 24px;
+}
+
+.apartments-error p {
+  color: #666;
+  margin: 0;
+  font-size: 16px;
+}
+
+.retry-btn {
+  background: #b42318;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.retry-btn:hover {
+  background: #710056;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 40px;
+  padding: 20px;
+}
+
+.pagination-btn {
+  background: #053262;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-weight: 500;
+}
+
+.pagination-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.pagination-btn:not(:disabled):hover {
+  background: #053262;
+}
+
+.pagination-info {
+  color: #666;
+  font-weight: 500;
+}
+
+.error-banner {
+  background: #fef4ea;
+  color: #9a4f0f;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #fbdcc0;
+}
+
+.error-banner p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.no-results h3 {
+  font-size: 24px;
+  color: #333;
+  margin: 0 0 12px 0;
+}
+
+.no-results p {
+  font-size: 16px;
+  color: #666;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .apartments-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 36px;
+  }
+  
+  .hero-subtitle {
+    font-size: 18px;
+  }
+  
+  .apartments-container {
+    padding: 0 16px 40px;
+  }
+  
+  .apartments-filters {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    align-items: stretch;
+  }
+  
+  .filter-group {
+    min-width: auto;
+  }
+  
+  .apartments-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .apartments-hero {
+    height: 300px;
+    margin-bottom: 30px;
+  }
+  
+  .hero-title {
+    font-size: 28px;
+  }
+  
+  .hero-subtitle {
+    font-size: 16px;
+  }
+  
+  .apartments-container {
+    padding: 0 12px 30px;
+  }
+  
+  .apartments-filters {
+    padding: 16px;
+    border-radius: 16px;
+  }
+}
+
+/* Smooth scrolling for better UX */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Listing header and filter bar */
+.apt-list-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
+.apt-filters { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; margin-bottom: 20px; }
+.apt-filters .ys-input-group { flex: 1 1 260px; }
+.apt-filters .ys-select { width: auto; flex: 0 1 180px; }
+.apt-filters > .ys-input { width: auto; flex: 0 1 180px; }
+@media (max-width: 640px) { .apt-filters .ys-select { flex: 1 1 45%; } }

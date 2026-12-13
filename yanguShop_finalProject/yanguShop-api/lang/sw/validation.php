@@ -1,0 +1,58 @@
+<?php
+
+return [
+    'accepted' => 'Sehemu ya :attribute lazima ikubaliwe.',
+    'after_or_equal' => 'Sehemu ya :attribute lazima iwe tarehe sawa na au baada ya :date.',
+    'array' => 'Sehemu ya :attribute lazima iwe orodha.',
+    'between' => [
+        'numeric' => 'Thamani ya :attribute lazima iwe kati ya :min na :max.',
+        'string' => 'Maandishi ya :attribute lazima yawe na herufi kati ya :min na :max.',
+        'array' => 'Sehemu ya :attribute lazima iwe na vitu kati ya :min na :max.',
+        'file' => 'Faili ya :attribute lazima iwe kati ya kilobaiti :min na :max.',
+    ],
+    'boolean' => 'Sehemu ya :attribute lazima iwe ndiyo au hapana.',
+    'confirmed' => 'Uthibitisho wa :attribute haulingani.',
+    'date' => 'Sehemu ya :attribute si tarehe sahihi.',
+    'email' => 'Sehemu ya :attribute lazima iwe barua pepe sahihi.',
+    'exists' => 'Thamani iliyochaguliwa ya :attribute si sahihi.',
+    'gt' => ['numeric' => 'Thamani ya :attribute lazima iwe zaidi ya :value.'],
+    'image' => 'Sehemu ya :attribute lazima iwe picha.',
+    'in' => 'Thamani iliyochaguliwa ya :attribute si sahihi.',
+    'integer' => 'Sehemu ya :attribute lazima iwe namba kamili.',
+    'max' => [
+        'numeric' => 'Thamani ya :attribute haiwezi kuzidi :max.',
+        'string' => 'Maandishi ya :attribute hayawezi kuzidi herufi :max.',
+        'array' => 'Sehemu ya :attribute haiwezi kuwa na vitu zaidi ya :max.',
+        'file' => 'Faili ya :attribute haiwezi kuzidi kilobaiti :max.',
+    ],
+    'mimes' => 'Faili ya :attribute lazima iwe ya aina: :values.',
+    'min' => [
+        'numeric' => 'Thamani ya :attribute lazima iwe angalau :min.',
+        'string' => 'Maandishi ya :attribute lazima yawe na angalau herufi :min.',
+        'array' => 'Sehemu ya :attribute lazima iwe na angalau vitu :min.',
+        'file' => 'Faili ya :attribute lazima iwe angalau kilobaiti :min.',
+    ],
+    'numeric' => 'Sehemu ya :attribute lazima iwe namba.',
+    'regex' => 'Muundo wa :attribute si sahihi.',
+    'required' => 'Sehemu ya :attribute inahitajika.',
+    'size' => [
+        'numeric' => 'Thamani ya :attribute lazima iwe :size.',
+        'string' => 'Maandishi ya :attribute lazima yawe na herufi :size.',
+        'array' => 'Sehemu ya :attribute lazima iwe na vitu :size.',
+    ],
+    'string' => 'Sehemu ya :attribute lazima iwe maandishi.',
+    'unique' => 'Thamani ya :attribute tayari inatumika.',
+    'url' => 'Sehemu ya :attribute lazima iwe anwani sahihi ya wavuti.',
+
+    'attributes' => [
+        'name' => 'jina', 'email' => 'barua pepe', 'password' => 'nenosiri', 'phone' => 'simu',
+        'title' => 'kichwa', 'description' => 'maelezo', 'price' => 'bei', 'currency' => 'sarafu',
+        'category' => 'aina', 'stock' => 'akiba', 'stockCount' => 'akiba', 'image' => 'picha',
+        'location' => 'anwani', 'locationId' => 'mji', 'neighborhood' => 'mtaa', 'bedrooms' => 'vyumba vya kulala',
+        'bathrooms' => 'bafu', 'size' => 'ukubwa', 'message' => 'ujumbe', 'body' => 'ujumbe',
+        'subject' => 'mada', 'rate' => 'kiwango', 'code' => 'msimbo', 'items' => 'bidhaa',
+        'shippingAddress.name' => 'jina', 'shippingAddress.email' => 'barua pepe',
+        'shippingAddress.phone' => 'simu', 'shippingAddress.address' => 'anwani',
+        'originalPrice' => 'bei ya awali', 'sku' => 'msimbo wa bidhaa (SKU)',
+    ],
+];

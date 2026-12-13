@@ -1,0 +1,226 @@
+/*
+This stylesheet styles the agent onboarding steps and required details.
+AI contribution: 31%; Personal effort: 69%.
+AI helped me review the flow between onboarding fields and guidance.
+I learned to keep required information clear before submission.
+*/
+
+/* ── Page ── */
+.ao-page {
+  padding: 24px;
+  min-height: 100vh;
+  background: var(--color-background-tertiary, #f5f7fa);
+  max-width: 720px;
+}
+
+/* ── Header ── */
+.ao-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 12px;
+  font-family: inherit;
+  transition: color 0.15s;
+}
+
+.ao-back:hover {
+  color: #111;
+}
+
+.ao-title {
+  font-size: 22px;
+  font-weight: 500;
+  color: #111;
+  margin: 0 0 4px;
+}
+
+.ao-subtitle {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0 0 24px;
+}
+
+/* ── Card ── */
+.ao-card {
+  background: #fff;
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 28px;
+}
+
+/* ── Alerts ── */
+.ao-alert {
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ao-alert-error {
+  background: #fdecea;
+  color: #b42318;
+  border-radius: 8px;
+}
+
+.ao-alert-success {
+  background: transparent;
+  color: #226b20;
+  border: 0;
+  padding: 0;
+}
+
+/* ── Section title ── */
+.ao-section-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.07);
+}
+
+/* ── Form layout ── */
+.ao-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ao-form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.ao-form-group:last-of-type {
+  margin-bottom: 0;
+}
+
+.ao-form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #053262;
+  margin-bottom: 6px;
+}
+
+.ao-req {
+  color: #b42318;
+  margin-left: 2px;
+}
+
+.ao-optional {
+  font-size: 12px;
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+.ao-form-group input {
+  padding: 9px 12px;
+  border: 0.5px solid rgba(0, 0, 0, 0.18);
+  border-radius: 8px;
+  font-size: 14px;
+  color: #111;
+  background: #fff;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.ao-form-group input::placeholder {
+  color: #9ca3af;
+}
+
+.ao-form-group input:focus {
+  border-color: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+/* ── Info box ── */
+.ao-info {
+  background: #f9fafb;
+  border: 0.5px solid rgba(0, 0, 0, 0.07);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 24px 0;
+}
+
+.ao-info-item {
+  font-size: 13px;
+  color: #6b7280;
+  padding: 4px 0;
+  padding-left: 18px;
+  position: relative;
+}
+
+.ao-info-item::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #226b20;
+  font-weight: 500;
+}
+
+/* ── Actions ── */
+.ao-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 0.5px solid rgba(0, 0, 0, 0.07);
+}
+
+.ao-btn {
+  padding: 9px 24px;
+  border: 0.5px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  background: #fff;
+  color: #111;
+  font-family: inherit;
+  transition: all 0.15s;
+  min-width: 100px;
+  text-align: center;
+}
+
+.ao-btn:hover:not(:disabled) {
+  background: #f9fafb;
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+.ao-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ao-btn-primary {
+  background: #111;
+  color: #fff;
+  border-color: transparent;
+}
+
+.ao-btn-primary:hover:not(:disabled) {
+  opacity: 0.85;
+  background: #111;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .ao-page  { padding: 16px; }
+  .ao-card  { padding: 20px; }
+  .ao-form-row { grid-template-columns: 1fr; gap: 0; }
+  .ao-actions  { flex-direction: column-reverse; }
+  .ao-btn  { width: 100%; }
+}

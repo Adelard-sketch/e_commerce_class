@@ -1,0 +1,70 @@
+/*
+This stylesheet loads the app styles and applies the global reset and base layout.
+AI contribution: 34%; Personal effort: 66%.
+AI helped me check the order of the app-wide styles and resets.
+I learned that global rules should stay predictable for every page.
+*/
+
+@import './theme.css';
+@import './components.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+html, body {
+	width: 100%;
+	min-height: 100%;
+	overflow-x: hidden;
+}
+
+html {
+	scrollbar-color: var(--brand-navy) transparent;
+	scrollbar-width: thin;
+}
+html::-webkit-scrollbar { width: 6px; }
+html::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb { background: var(--brand-navy); border-radius: 6px; }
+
+#root { width: 100%; min-height: 100vh; }
+
+.app-shell { display: flex; min-height: 100vh; flex-direction: column; }
+.app-main { flex: 1 0 auto; }
+
+body {
+	font-family: var(--font-sans);
+	font-size: var(--text-base);
+	line-height: 1.5;
+	margin: 0;
+	padding: 0;
+	background: var(--bg);
+	color: var(--text);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-text-size-adjust: 100%;
+	text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; -webkit-tap-highlight-color: transparent; }
+
+button, input, textarea, select { font-family: inherit; font-size: inherit; }
+
+:focus-visible { outline: 2px solid var(--brand-navy); outline-offset: 2px; }
+
+img { max-width: 100%; }
+
+/* Prevent iOS zoom on input focus */
+@media (max-width: 768px) {
+	input, textarea, select { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

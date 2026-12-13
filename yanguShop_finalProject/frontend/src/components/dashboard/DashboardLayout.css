@@ -1,0 +1,153 @@
+/*
+This stylesheet structures the shared dashboard navigation and content area.
+AI contribution: 82%; Personal effort: 18%.
+AI helped me check dashboard navigation and content at responsive widths.
+I learned to keep shared dashboard pages consistent without hiding their content.
+*/
+
+/* Shared dashboard shell: sidebar + top bar + content, identical for every role. */
+.dl-shell { min-height: 100vh; background: var(--bg); }
+
+.dl-skip { position: absolute; left: -9999px; top: 8px; z-index: 2000; padding: 8px 12px; background: var(--brand-navy); color: var(--white); border-radius: var(--radius-sm); }
+.dl-skip:focus { left: 8px; }
+
+/* ----- Sidebar ----- */
+.dl-sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 900;
+  display: flex; flex-direction: column;
+  width: var(--sidebar-width);
+  background: var(--brand-navy); color: rgba(255, 255, 255, 0.85);
+  transition: width 0.2s ease, transform 0.2s ease;
+}
+.dl-brand { display: flex; align-items: center; justify-content: space-between; height: var(--topbar-height); padding: 0 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.dl-brand-link { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: var(--white); }
+.dl-logo { width: 34px; height: 34px; flex-shrink: 0; border-radius: 8px; background: var(--white); padding: 3px; object-fit: contain; }
+.dl-brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.dl-brand-text strong { font-size: 15px; font-weight: 700; }
+.dl-brand-text small { font-size: 11px; color: rgba(255, 255, 255, 0.65); white-space: nowrap; }
+.dl-drawer-close { display: none; color: var(--white); }
+.dl-drawer-close:hover { background: rgba(255, 255, 255, 0.12); color: var(--white); }
+
+.dl-nav { flex: 1; overflow-y: auto; padding: 12px 10px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+.dl-section + .dl-section { margin-top: 14px; }
+.dl-section-title { margin: 0 0 6px; padding: 0 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); white-space: nowrap; overflow: hidden; }
+.dl-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.dl-link {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  min-height: 40px; padding: 0 10px; border-radius: var(--radius-sm);
+  color: rgba(255, 255, 255, 0.82); text-decoration: none; font-size: var(--text-sm); font-weight: 500;
+  white-space: nowrap; overflow: hidden;
+}
+.dl-link svg { flex-shrink: 0; }
+.dl-link:hover { background: rgba(255, 255, 255, 0.08); color: var(--white); }
+.dl-link.active { background: var(--white); color: var(--brand-navy); font-weight: 600; }
+.dl-link.active::before { content: ''; position: absolute; left: -10px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--brand-orange); }
+.dl-link-label { overflow: hidden; text-overflow: ellipsis; }
+
+.dl-sidebar-footer { padding: 10px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.dl-collapse-btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 38px; padding: 0 10px; border: 0; border-radius: var(--radius-sm); background: transparent; color: rgba(255, 255, 255, 0.7); font-size: var(--text-sm); cursor: pointer; white-space: nowrap; overflow: hidden; }
+.dl-collapse-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--white); }
+
+/* Collapsed (desktop only) */
+@media (min-width: 1024px) {
+  .is-collapsed .dl-sidebar { width: var(--sidebar-collapsed); }
+  .is-collapsed .dl-brand-text,
+  .is-collapsed .dl-link-label,
+  .is-collapsed .dl-section-title { display: none; }
+  .is-collapsed .dl-section + .dl-section { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+  .is-collapsed .dl-link, .is-collapsed .dl-collapse-btn { justify-content: center; padding: 0; }
+  .is-collapsed .dl-brand { justify-content: center; padding: 0; }
+}
+
+/* ----- Body ----- */
+.dl-body { margin-left: var(--sidebar-width); min-width: 0; transition: margin-left 0.2s ease; }
+@media (min-width: 1024px) { .is-collapsed .dl-body { margin-left: var(--sidebar-collapsed); } }
+
+.dl-topbar {
+  position: sticky; top: 0; z-index: 800;
+  display: flex; align-items: center; gap: 12px;
+  height: var(--topbar-height); padding: 0 24px;
+  background: var(--white); border-bottom: 1px solid var(--border);
+}
+.dl-menu-btn { display: none; }
+.dl-topbar-title { margin: 0; flex: 1; min-width: 0; font-size: var(--text-base); font-weight: 600; color: var(--gray-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dl-topbar-actions { display: flex; align-items: center; gap: 8px; }
+.dl-user { display: flex; align-items: center; gap: 10px; padding-left: 8px; border-left: 1px solid var(--border); }
+.dl-avatar { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--purple-50); color: var(--brand-purple); font-size: 13px; font-weight: 700; }
+.dl-user-meta { display: flex; flex-direction: column; line-height: 1.2; }
+.dl-user-meta strong { font-size: var(--text-sm); color: var(--gray-900); max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-user-meta small { font-size: 11px; color: var(--text-muted); text-transform: capitalize; }
+
+.dl-main { width: 100%; max-width: 1400px; margin: 0 auto; padding: 24px; outline: none; }
+
+/* ----- Tablet & mobile: off-canvas drawer ----- */
+.dl-backdrop { display: none; }
+@media (max-width: 1023px) {
+  .dl-sidebar { transform: translateX(-100%); box-shadow: var(--shadow-lg); width: min(84vw, 300px); }
+  .drawer-open .dl-sidebar { transform: translateX(0); }
+  .drawer-open .dl-backdrop { display: block; position: fixed; inset: 0; z-index: 850; background: rgba(17, 24, 39, 0.45); }
+  .dl-drawer-close { display: inline-flex; }
+  .dl-sidebar-footer { display: none; }
+  .dl-body { margin-left: 0; }
+  .dl-menu-btn { display: inline-flex; margin-left: -6px; }
+  .dl-topbar { padding: 0 16px; }
+  .dl-main { padding: 20px 16px; }
+}
+@media (max-width: 640px) {
+  .dl-user-meta, .dl-store-link span { display: none; }
+  .dl-user { border-left: 0; padding-left: 0; }
+  .dl-main { padding: 16px 12px; }
+}
+
+/* ---------------------------------------------------------------------------
+   Harmonise older admin/agent screens rendered inside the shared shell:
+   the layout owns spacing, background and width; pages only render content.
+   --------------------------------------------------------------------------- */
+.dl-main :is(.aa-page, .ap-page, .apay-page, .admin-banners, .admin-deals, .admin-category-showcase, .admin-reports, .agent-onboard, .agent-dashboard) {
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+.dl-main :is(.aa-topbar, .ap-topbar, .apay-topbar, .admin-header, .reports-header, .onboard-header) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.dl-main :is(.aa-title, .ap-title, .apay-title, .admin-header h1, .reports-header h1, .onboard-header h1, .header-content h1) {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--gray-900);
+}
+.dl-main :is(.aa-subtitle, .ap-subtitle, .admin-header p, .reports-header p, .onboard-header p, .header-content p) {
+  margin: 4px 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.dl-main table { font-size: var(--text-sm); }
+
+/* Unread badge on a sidebar item (live chat) */
+.dl-link { position: relative; }
+.dl-badge {
+  margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  background: var(--brand-orange); color: #fff; font-size: 11px; font-weight: 700; display: inline-grid; place-items: center;
+}
+.is-collapsed .dl-badge { position: absolute; top: 4px; right: 6px; min-width: 16px; height: 16px; font-size: 10px; padding: 0 4px; }
+
+/* Language and currency in the dashboard top bar */
+.dl-prefs { display: flex; align-items: center; gap: 6px; }
+@media (max-width: 640px) {
+  .dl-prefs .pc-select { display: none; }
+  .dl-prefs .language-switcher { padding: 0; }
+}
